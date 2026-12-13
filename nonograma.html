@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>in</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+</head>
+<body>
+&lt;!DOCTYPE html&gt;
+<html>
+<head>
+<meta charset="UTF-8">
+<title>
+Nonograma
+</title>
+</head>
+<body>
+<script>
+document.body.innerHTML = '';
+document.body.style.cssText = 'font-family:Arial,sans-serif; background:#1a1a2e; color:#fff; display:flex; flex-direction:column; align-items:center; padding:20px; margin:0;';
+
+// ====== TRADUCCIONES ======
+const translations = {
+  es: {
+    title: '🎨 Nonograma - 100 Niveles',
+    level: 'Nivel', difficulty: 'Dificultad', time: 'Tiempo', hints: '💡 Pistas',
+    easy: 'Fácil', medium: 'Medio', hard: 'Difícil', expert: 'Experto',
+    prev: '◀ Anterior', reset: '🔄 Reiniciar', next: 'Siguiente ▶',
+    undo: '↶ Deshacer', hint: '💡 Pista', stats: '📊 Estadísticas',
+    noHints: 'Sin pistas disponibles',
+    levelComplete: '🎉 ¡Nivel {level} completado en {time}!',
+    allComplete: '🏆 ¡Completaste los 100 niveles en {time}!',
+    statsTitle: '📊 Estadísticas', completed: 'Niveles completados',
+    progress: 'Progreso', bestTimes: 'Mejores tiempos',
+    colLevel: 'Nivel', colTime: 'Tiempo', noTimes: 'Aún no hay tiempos registrados.',
+    close: 'Cerrar', clearAll: '🗑️ Borrar todo',
+    clearConfirm: '¿Borrar todas las estadísticas y la partida guardada?', of: 'de',
+    instructions: 'Pintá las celdas según las pistas numéricas. Click izquierdo pinta, click derecho marca X (vaciá). Las pistas indican cuántas celdas pintadas hay en cada fila/columna.'
+  },
+  en: {
+    title: '🎨 Nonogram - 100 Levels',
+    level: 'Level', difficulty: 'Difficulty', time: 'Time', hints: '💡 Hints',
+    easy: 'Easy', medium: 'Medium', hard: 'Hard', expert: 'Expert',
+    prev: '◀ Previous', reset: '🔄 Reset', next: 'Next ▶',
+    undo: '↶ Undo', hint: '💡 Hint', stats: '📊 Stats',
+    noHints: 'No hints available',
+    levelComplete: '🎉 Level {level} completed in {time}!',
+    allComplete: '🏆 You completed all 100 levels in {time}!',
+    statsTitle: '📊 Statistics', completed: 'Levels completed',
+    progress: 'Progress', bestTimes: 'Best times',
+    colLevel: 'Level', colTime: 'Time', noTimes: 'No times recorded yet.',
+    close: 'Close', clearAll: '🗑️ Clear all',
+    clearConfirm: 'Delete all statistics and saved game?', of: 'of',
+    instructions: 'Paint cells according to number clues. Left click paints, right click marks X (empty). Clues show how many painted cells are in each row/column.'
+  }
+};
+
+let currentLang = localStorage.getItem('nonogram_lang') || 'es';
+function t(key, params) {
+  let text = translations[currentLang][key] || translations['es'][key] || key;
+  if (params) Object.keys(params).forEach(k => text = text.replace('{' + k + '}', params[k]));
+  return text;
+}
+
+function setLang(lang) {
+  if (currentLang === lang) return;
+  localStorage.setItem('nonogram_lang', lang);
+  location.reload();
+}
+
+// ====== ESTILOS ======
+const style = document.createElement('style');
+style.innerText = `
+  h1 { margin: 10px 0; }
+  .instructions { font-size: 14px; margin: 10px 0; text-align: center; max-width: 600px; }
+  table.board { border-collapse: collapse; background: #1a1a2e; margin: 10px 0; }
+  table.board td { width: 30px; height: 30px; text-align: center; vertical-align: middle; border: 1px solid #555; font-size: 12px; font-weight: bold; }
+  table.board td.clue { background: #1a1a2e; color: #ffeb3b; }
+  table.board td.clue-done { color: #4caf50 !important; text-decoration: line-through; }
+  table.board td.empty { background: #1a1a2e; border: none; }
+  table.board td.cell { background: #fff; color: #000; cursor: pointer; font-size: 18px; }
+  table.board td.cell.painted { background: #333; }
+  table.board td.cell.marked { background: #fff; color: #999; }
+  table.board td.cell.sel { outline: 3px solid #ffeb3b; outline-offset: -3px; }
+  table.board td.cell.hi { background: #fff59d; }
+  table.board td.cell.hi-painted { background: #555; }
+  table.board td.cell.block-r { border-right: 3px solid #000; }
+  table.board td.cell.block-b { border-bottom: 3px solid #000; }
+  table.board td.clue.block-r { border-right: 3px solid #000; }
+  table.board td.clue.block-b { border-bottom: 3px solid #000; }
+  button.ctrl { padding: 8px 14px; background: #4a4a6a; color: #fff; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; margin: 3px; }
+  button.ctrl:hover { background: #5a5a8a; }
+  .win { color: #4caf50; font-size: 20px; font-weight: bold; }
+  .info { margin: 5px 0; font-size: 16px; }
+  .lang-switch { display: flex; gap: 5px; margin: 10px 0; }
+  .lang-switch button { padding: 6px 12px; background: #4a4a6a; color: #fff; border: 2px solid transparent; border-radius: 5px; cursor: pointer; font-weight: bold; }
+  .lang-switch button.active { background: #ff9800; color: #000; border-color: #fff; }
+  .modal-bg { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); z-index: 100; align-items: center; justify-content: center; }
+  .modal-bg.show { display: flex; }
+  .modal { background: #2a2a4a; padding: 25px; border-radius: 10px; max-width: 400px; max-height: 80vh; overflow-y: auto; color: #fff; text-align: left; }
+  .modal h2 { margin-top: 0; text-align: center; }
+  .modal table.stats { width: 100%; background: transparent; border: none; margin: 10px 0; }
+  .modal table.stats td { background: transparent; color: #fff; border: 1px solid #444; font-size: 14px; padding: 5px; }
+  .confetti { position: fixed; width: 10px; height: 10px; top: -20px; z-index: 200; pointer-events: none; animation: fall linear forwards; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+`;
+document.head.appendChild(style);
+
+// ====== CREAR ESTRUCTURA ======
+function el(tag, props) {
+  const e = document.createElement(tag);
+  if (props) Object.assign(e, props);
+  return e;
+}
+
+document.body.appendChild(el('h1', { id: 'title', innerText: t('title') }));
+
+const langSwitch = el('div', { className: 'lang-switch' });
+const btnES = el('button', { innerText: '🇪🇸 ES', id: 'btnES' });
+const btnEN = el('button', { innerText: '🇬🇧 EN', id: 'btnEN' });
+btnES.onclick = function() { setLang('es'); };
+btnEN.onclick = function() { setLang('en'); };
+langSwitch.appendChild(btnES);
+langSwitch.appendChild(btnEN);
+document.body.appendChild(langSwitch);
+
+document.body.appendChild(el('div', { className: 'info', id: 'infoBar' }));
+document.body.appendChild(el('div', { id: 'ctrls' }));
+document.body.appendChild(el('div', { className: 'instructions', id: 'instructions', innerText: t('instructions') }));
+document.body.appendChild(el('table', { id: 'board', className: 'board' }));
+document.body.appendChild(el('div', { id: 'msg' }));
+
+const modalBg = el('div', { className: 'modal-bg', id: 'statsModal' });
+modalBg.appendChild(el('div', { className: 'modal', id: 'modalContent' }));
+document.body.appendChild(modalBg);
+
+// ====== GENERADOR ======
+function makeRng(seed) {
+  let s = seed | 0;
+  return function() { s = (s * 1103515245 + 12345) & 0x7fffffff; return s / 0x7fffffff; };
+}
+
+function getClues(line) {
+  const clues = [];
+  let count = 0;
+  for (let i = 0; i < line.length; i++) {
+    if (line[i] === 1) count++;
+    else if (count > 0) { clues.push(count); count = 0; }
+  }
+  if (count > 0) clues.push(count);
+  return clues.length > 0 ? clues : [0];
+}
+
+function generatePuzzle(level) {
+  const rand = makeRng(level * 7919 + 42);
+  
+  let size, density;
+  if (level <= 25) { size = 5; density = 0.5; }
+  else if (level <= 50) { size = 7; density = 0.5; }
+  else if (level <= 75) { size = 10; density = 0.45; }
+  else { size = 12; density = 0.4; }
+  
+  const solution = [];
+  for (let r = 0; r < size; r++) {
+    const row = [];
+    for (let c = 0; c < size; c++) {
+      row.push(rand() < density ? 1 : 0);
+    }
+    solution.push(row);
+  }
+  
+  const rowClues = [];
+  for (let r = 0; r < size; r++) {
+    rowClues.push(getClues(solution[r]));
+  }
+  const colClues = [];
+  for (let c = 0; c < size; c++) {
+    const col = [];
+    for (let r = 0; r < size; r++) col.push(solution[r][c]);
+    colClues.push(getClues(col));
+  }
+  
+  return { solution, rowClues, colClues, size };
+}
+
+// ====== ESTADO ======
+let level = 1, puzzle = null, current = null, marks = null;
+let selected = null, won = false, hints = 3, history = [];
+let timerId = null, startTime = 0, elapsed = 0;
+
+function saveGame() {
+  try {
+    localStorage.setItem('nonogram_save', JSON.stringify({
+      level, lang: currentLang, puzzle, current, marks, hints, elapsed, won
+    }));
+  } catch(e){}
+}
+function loadGame() {
+  try {
+    const raw = localStorage.getItem('nonogram_save');
+    if (!raw) return false;
+    const data = JSON.parse(raw);
+    if (!data.puzzle || data.lang !== currentLang) return false;
+    level = data.level; puzzle = data.puzzle; current = data.current;
+    marks = data.marks; hints = data.hints; elapsed = data.elapsed || 0; won = data.won || false;
+    return true;
+  } catch (e) { return false; }
+}
+function clearSave() { localStorage.removeItem('nonogram_save'); }
+
+function getStats() {
+  try { return JSON.parse(localStorage.getItem('nonogram_stats')) || { completed: [], bestTimes: {} }; }
+  catch (e) { return { completed: [], bestTimes: {} }; }
+}
+function saveStats(stats) { localStorage.setItem('nonogram_stats', JSON.stringify(stats)); }
+
+// ====== UI ======
+function updateInfoBar() {
+  const info = document.getElementById('infoBar');
+  info.innerHTML = t('level') + ': <span id="lvl">1</span>/' + t('of') + ' 100 | ' +
+                   t('difficulty') + ': <span id="diff">' + getDiffName() + '</span> | ' +
+                   t('time') + ': <span id="time">00:00</span> | ' +
+                   t('hints') + ': <span id="hints">3</span>';
+  document.getElementById('lvl').innerText = level;
+  document.getElementById('diff').innerText = getDiffName();
+  document.getElementById('hints').innerText = hints;
+  tickTimer();
+}
+function getDiffName() {
+  return level <= 25 ? t('easy') : level <= 50 ? t('medium') : level <= 75 ? t('hard') : t('expert');
+}
+function updateButtons() {
+  const ctrls = document.getElementById('ctrls');
+  ctrls.innerHTML = '';
+  [['prev','prev()'],['reset','resetLevel()'],['next','next()'],['undo','undo()'],
+   ['hint','hint()'],['stats','showStats()']].forEach(([key, action]) => {
+    const btn = el('button', { className: 'ctrl', innerText: t(key) });
+    btn.setAttribute('onclick', action);
+    ctrls.appendChild(btn);
+  });
+}
+function updateLangButtons() {
+  document.getElementById('btnES').classList.toggle('active', currentLang === 'es');
+  document.getElementById('btnEN').classList.toggle('active', currentLang === 'en');
+}
+function updateMsg() {
+  const msgEl = document.getElementById('msg');
+  if (won) {
+    const totalTime = getCurrentElapsed();
+    const m = String(Math.floor(totalTime/60)).padStart(2,'0');
+    const ss = String(totalTime%60).padStart(2,'0');
+    const timeStr = m + ':' + ss;
+    msgEl.innerText = level === 100 ? t('allComplete', { time: timeStr }) : t('levelComplete', { level, time: timeStr });
+    msgEl.className = 'win';
+  } else {
+    msgEl.innerText = '';
+    msgEl.className = '';
+  }
+}
+
+function isRowComplete(r) {
+  const line = [];
+  for (let c = 0; c < puzzle.size; c++) line.push(current[r][c]);
+  const clues = getClues(line);
+  const target = puzzle.rowClues[r];
+  if (clues.length !== target.length) return false;
+  for (let i = 0; i < clues.length; i++) if (clues[i] !== target[i]) return false;
+  return true;
+}
+function isColComplete(c) {
+  const line = [];
+  for (let r = 0; r < puzzle.size; r++) line.push(current[r][c]);
+  const clues = getClues(line);
+  const target = puzzle.colClues[c];
+  if (clues.length !== target.length) return false;
+  for (let i = 0; i < clues.length; i++) if (clues[i] !== target[i]) return false;
+  return true;
+}
+
+function renderStatsModal() {
+  const modal = document.getElementById('modalContent');
+  const stats = getStats();
+  let html = '<h2>' + t('statsTitle') + '</h2>';
+  html += '<p><strong>' + t('completed') + ':</strong> ' + stats.completed.length + '/100</p>';
+  const completed = stats.completed.slice().sort((a,b) => a-b);
+  if (completed.length > 0) html += '<p><strong>' + t('progress') + ':</strong> ' + completed.join(', ') + '</p>';
+  const times = Object.entries(stats.bestTimes).sort((a,b) => a[0]-b[0]);
+  if (times.length > 0) {
+    html += '<h3>' + t('bestTimes') + '</h3><table class="stats"><tr><th>' + t('colLevel') + '</th><th>' + t('colTime') + '</th></tr>';
+    for (const [lvl, tm] of times) {
+      html += '<tr><td>' + lvl + '</td><td>' + String(Math.floor(tm/60)).padStart(2,'0') + ':' + String(tm%60).padStart(2,'0') + '</td></tr>';
+    }
+    html += '</table>';
+  } else html += '<p>' + t('noTimes') + '</p>';
+  html += '<div style="text-align:center; margin-top:15px;"><button class="ctrl" onclick="closeStats()">' + t('close') + '</button> <button class="ctrl" onclick="clearStats()" style="background:#d32f2f">' + t('clearAll') + '</button></div>';
+  modal.innerHTML = html;
+}
+
+// ====== JUEGO ======
+function loadLevel(lvl) {
+  lvl = Math.max(1, Math.min(100, lvl));
+  level = lvl; won = false; hints = 3; history = [];
+  
+  puzzle = generatePuzzle(lvl);
+  current = Array.from({length: puzzle.size}, () => Array(puzzle.size).fill(0));
+  marks = Array.from({length: puzzle.size}, () => Array(puzzle.size).fill(false));
+  selected = null;
+  
+  updateInfoBar();
+  if (timerId) clearInterval(timerId);
+  startTime = Date.now(); elapsed = 0;
+  timerId = setInterval(tickTimer, 1000);
+  tickTimer();
+  draw(); saveGame();
+  document.getElementById('msg').innerText = '';
+  document.getElementById('msg').className = '';
+}
+
+function tickTimer() {
+  const total = elapsed + Math.floor((Date.now() - startTime) / 1000);
+  const timeEl = document.getElementById('time');
+  if (timeEl) timeEl.innerText = String(Math.floor(total/60)).padStart(2,'0') + ':' + String(total%60).padStart(2,'0');
+}
+function getCurrentElapsed() { return elapsed + Math.floor((Date.now() - startTime) / 1000); }
+
+function restoreGame() {
+  selected = null; history = [];
+  updateInfoBar();
+  if (timerId) clearInterval(timerId);
+  startTime = Date.now();
+  if (!won) timerId = setInterval(tickTimer, 1000);
+  tickTimer(); draw(); updateMsg();
+}
+
+function pushHistory() {
+  history.push({ current: current.map(r => r.slice()), marks: marks.map(r => r.slice()), hints });
+  if (history.length > 50) history.shift();
+}
+function undo() {
+  if (won || history.length === 0) return;
+  const prev = history.pop();
+  current = prev.current; marks = prev.marks; hints = prev.hints;
+  document.getElementById('hints').innerText = hints;
+  draw(); saveGame();
+}
+
+function draw() {
+  const board = document.getElementById('board');
+  board.innerHTML = '';
+  
+  const size = puzzle.size;
+  const maxColClues = Math.max(...puzzle.colClues.map(c => c.length));
+  const maxRowClues = Math.max(...puzzle.rowClues.map(c => c.length));
+  
+  // Filas de pistas de columnas (arriba)
+  for (let i = 0; i < maxColClues; i++) {
+    const tr = el('tr');
+    // Celdas vacías para las pistas de filas
+    for (let j = 0; j < maxRowClues; j++) {
+      const td = el('td', { className: 'empty' });
+      tr.appendChild(td);
+    }
+    // Pistas de columnas
+    for (let c = 0; c < size; c++) {
+      const td = el('td', { className: 'clue' });
+      const clues = puzzle.colClues[c];
+      const done = isColComplete(c);
+      const idx = i - (maxColClues - clues.length);
+      if (idx >= 0 && idx < clues.length) {
+        td.innerText = clues[idx];
+        if (done) td.classList.add('clue-done');
+      }
+      if ((c + 1) % 5 === 0 && c < size - 1) td.classList.add('block-r');
+      tr.appendChild(td);
+    }
+    board.appendChild(tr);
+  }
+  
+  // Filas del tablero con pistas de filas
+  for (let r = 0; r < size; r++) {
+    const tr = el('tr');
+    // Pistas de filas (izquierda)
+    const rowClues = puzzle.rowClues[r];
+    const done = isRowComplete(r);
+    for (let j = 0; j < maxRowClues; j++) {
+      const td = el('td', { className: 'clue' });
+      const idx = j - (maxRowClues - rowClues.length);
+      if (idx >= 0 && idx < rowClues.length) {
+        td.innerText = rowClues[idx];
+        if (done) td.classList.add('clue-done');
+      }
+      tr.appendChild(td);
+    }
+    // Celdas del tablero
+    for (let c = 0; c < size; c++) {
+      const td = el('td', { className: 'cell' });
+      
+      if (current[r][c] === 1) td.classList.add('painted');
+      else if (marks[r][c]) { td.classList.add('marked'); td.innerText = '×'; }
+      
+      if (selected && selected[0] === r && selected[1] === c) td.classList.add('sel');
+      else if (selected) {
+        const [sr, sc] = selected;
+        if (r === sr || c === sc) {
+          if (current[r][c] === 1) td.classList.add('hi-painted');
+          else td.classList.add('hi');
+        }
+      }
+      
+      if ((c + 1) % 5 === 0 && c < size - 1) td.classList.add('block-r');
+      if ((r + 1) % 5 === 0 && r < size - 1) td.classList.add('block-b');
+      
+      const rr = r, cc = c;
+      td.onclick = function(e) { e.preventDefault(); paintCell(rr, cc); };
+      td.oncontextmenu = function(e) { e.preventDefault(); markCell(rr, cc); };
+      
+      tr.appendChild(td);
+    }
+    board.appendChild(tr);
+  }
+}
+
+function paintCell(r, c) {
+  if (won) return;
+  pushHistory();
+  if (current[r][c] === 1) {
+    current[r][c] = 0;
+  } else {
+    current[r][c] = 1;
+    marks[r][c] = false;
+  }
+  selected = [r, c];
+  draw(); checkWin(); saveGame();
+}
+
+function markCell(r, c) {
+  if (won) return;
+  if (current[r][c] === 1) return;
+  pushHistory();
+  marks[r][c] = !marks[r][c];
+  selected = [r, c];
+  draw(); saveGame();
+}
+
+function checkWin() {
+  for (let r = 0; r < puzzle.size; r++)
+    for (let c = 0; c < puzzle.size; c++)
+      if (current[r][c] !== puzzle.solution[r][c]) return;
+  
+  won = true; clearInterval(timerId);
+  const totalTime = getCurrentElapsed();
+  const stats = getStats();
+  if (!stats.completed.includes(level)) stats.completed.push(level);
+  if (!stats.bestTimes[level] || totalTime < stats.bestTimes[level]) stats.bestTimes[level] = totalTime;
+  saveStats(stats); clearSave();
+  updateMsg(); launchConfetti();
+}
+
+function hint() {
+  if (won) return;
+  if (hints <= 0) {
+    document.getElementById('msg').innerText = t('noHints');
+    setTimeout(() => { if (!won) document.getElementById('msg').innerText = ''; }, 2000);
+    return;
+  }
+  
+  let target = null;
+  if (selected) {
+    const [r, c] = selected;
+    if (current[r][c] !== puzzle.solution[r][c]) target = [r, c];
+  }
+  if (!target) {
+    for (let r = 0; r < puzzle.size && !target; r++)
+      for (let c = 0; c < puzzle.size && !target; c++)
+        if (current[r][c] !== puzzle.solution[r][c]) target = [r, c];
+  }
+  if (!target) return;
+  
+  pushHistory();
+  current[target[0]][target[1]] = puzzle.solution[target[0]][target[1]];
+  marks[target[0]][target[1]] = false;
+  hints--;
+  document.getElementById('hints').innerText = hints;
+  selected = target;
+  draw(); checkWin(); saveGame();
+}
+
+function prev() { if (level > 1) { clearSave(); loadLevel(level - 1); } }
+function next() { if (level < 100) { clearSave(); loadLevel(level + 1); } }
+function resetLevel() { clearSave(); loadLevel(level); }
+
+function showStats() {
+  renderStatsModal();
+  document.getElementById('statsModal').classList.add('show');
+}
+function closeStats() { document.getElementById('statsModal').classList.remove('show'); }
+function clearStats() {
+  if (confirm(t('clearConfirm'))) {
+    localStorage.removeItem('nonogram_stats'); localStorage.removeItem('nonogram_save');
+    closeStats(); loadLevel(1);
+  }
+}
+
+function launchConfetti() {
+  const colors = ['#f44336','#e91e63','#9c27b0','#3f51b5','#2196f3','#00bcd4','#4caf50','#ffeb3b','#ff9800','#ff5722'];
+  for (let i = 0; i < 80; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+    c.style.animationDuration = (2 + Math.random() * 2) + 's';
+    c.style.animationDelay = Math.random() * 0.5 + 's';
+    c.style.width = (6 + Math.random() * 8) + 'px';
+    c.style.height = (6 + Math.random() * 8) + 'px';
+    c.style.borderRadius = Math.random() < 0.5 ? '50%' : '0';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 5000);
+  }
+}
+
+// ====== TECLADO ======
+document.addEventListener('keydown', function(e) {
+  if (won) return;
+  if (!selected) { selected = [0, 0]; draw(); return; }
+  const [r, c] = selected;
+  
+  if (e.key === 'ArrowUp' && r > 0) { selected = [r-1, c]; draw(); }
+  else if (e.key === 'ArrowDown' && r < puzzle.size - 1) { selected = [r+1, c]; draw(); }
+  else if (e.key === 'ArrowLeft' && c > 0) { selected = [r, c-1]; draw(); }
+  else if (e.key === 'ArrowRight' && c < puzzle.size - 1) { selected = [r, c+1]; draw(); }
+  else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); paintCell(r, c); }
+  else if (e.key === 'x' || e.key === 'X') { markCell(r, c); }
+  else if (e.key === 'z' || e.key === 'Z') { undo(); }
+});
+
+// INICIO
+updateLangButtons();
+updateButtons();
+if (loadGame()) restoreGame(); else loadLevel(1);
+</script>
+</body>
+</html>
+</body>
+</html>

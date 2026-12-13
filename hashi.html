@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>in</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+</head>
+<body>
+&lt;!DOCTYPE html&gt;
+<html>
+<head>
+<meta charset="UTF-8">
+<title>
+Hashi
+</title>
+</head>
+<body>
+<script>
+document.body.innerHTML = '';
+document.body.style.cssText = 'font-family:Arial,sans-serif; background:#1a1a2e; color:#fff; display:flex; flex-direction:column; align-items:center; padding:20px; margin:0;';
+
+// ====== TRADUCCIONES ======
+const translations = {
+  es: {
+    title: '🌉 Hashi - 100 Niveles',
+    level: 'Nivel', difficulty: 'Dificultad', time: 'Tiempo', hints: '💡 Pistas',
+    easy: 'Fácil', medium: 'Medio', hard: 'Difícil', expert: 'Experto',
+    prev: '◀ Anterior', reset: '🔄 Reiniciar', next: 'Siguiente ▶',
+    undo: '↶ Deshacer', hint: '💡 Pista', stats: '📊 Estadísticas',
+    noHints: 'Sin pistas disponibles',
+    levelComplete: '🎉 ¡Nivel {level} completado en {time}!',
+    allComplete: '🏆 ¡Completaste los 100 niveles en {time}!',
+    statsTitle: '📊 Estadísticas', completed: 'Niveles completados',
+    progress: 'Progreso', bestTimes: 'Mejores tiempos',
+    colLevel: 'Nivel', colTime: 'Tiempo', noTimes: 'Aún no hay tiempos registrados.',
+    close: 'Cerrar', clearAll: '🗑️ Borrar todo',
+    clearConfirm: '¿Borrar todas las estadísticas y la partida guardada?', of: 'de',
+    instructions: 'Click en una isla, luego en otra para crear puentes. Click derecho para borrar.'
+  },
+  en: {
+    title: '🌉 Hashi - 100 Levels',
+    level: 'Level', difficulty: 'Difficulty', time: 'Time', hints: '💡 Hints',
+    easy: 'Easy', medium: 'Medium', hard: 'Hard', expert: 'Expert',
+    prev: '◀ Previous', reset: '🔄 Reset', next: 'Next ▶',
+    undo: '↶ Undo', hint: '💡 Hint', stats: '📊 Stats',
+    noHints: 'No hints available',
+    levelComplete: '🎉 Level {level} completed in {time}!',
+    allComplete: '🏆 You completed all 100 levels in {time}!',
+    statsTitle: '📊 Statistics', completed: 'Levels completed',
+    progress: 'Progress', bestTimes: 'Best times',
+    colLevel: 'Level', colTime: 'Time', noTimes: 'No times recorded yet.',
+    close: 'Close', clearAll: '🗑️ Clear all',
+    clearConfirm: 'Delete all statistics and saved game?', of: 'of',
+    instructions: 'Click an island, then another to create bridges. Right-click to remove.'
+  }
+};
+
+let currentLang = localStorage.getItem('hashi_lang') || 'es';
+function t(key, params) {
+  let text = translations[currentLang][key] || translations['es'][key] || key;
+  if (params) Object.keys(params).forEach(k => text = text.replace('{' + k + '}', params[k]));
+  return text;
+}
+function setLang(lang) {
+  currentLang = lang;
+  localStorage.setItem('hashi_lang', lang);
+  document.getElementById('title').innerText = t('title');
+  document.getElementById('instructions').innerText = t('instructions');
+  updateInfoBar(); updateButtons(); updateMsg();
+  if (document.getElementById('statsModal').classList.contains('show')) renderStatsModal();
+}
+
+// ====== ESTILOS ======
+const style = document.createElement('style');
+style.innerText = `
+  h1 { margin: 10px 0; }
+  .instructions { font-size: 14px; margin: 10px 0; text-align: center; max-width: 600px; }
+  #board { position: relative; margin: 10px 0; background: #87ceeb; border: 3px solid #000; }
+  .island { position: absolute; width: 40px; height: 40px; border-radius: 50%; background: #fff; border: 3px solid #000; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: bold; cursor: pointer; user-select: none; z-index: 10; }
+  .island.selected { background: #ffeb3b; }
+  .island.complete { background: #c8e6c9; }
+  .island.error { background: #ffcdd2; }
+  .bridge { position: absolute; background: #8b4513; z-index: 5; }
+  .bridge.double1 { background: linear-gradient(to bottom, #8b4513 40%, transparent 40%, transparent 60%, #8b4513 60%); }
+  .bridge.double2 { background: linear-gradient(to right, #8b4513 40%, transparent 40%, transparent 60%, #8b4513 60%); }
+  #pad { display: grid; grid-template-columns: repeat(5, 50px); gap: 5px; margin: 10px 0; }
+  #pad button { height: 50px; font-size: 20px; font-weight: bold; cursor: pointer; background: #4a4a6a; color: #fff; border: none; border-radius: 5px; }
+  #pad button:hover { background: #5a5a8a; }
+  button.ctrl { padding: 8px 14px; background: #4a4a6a; color: #fff; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; margin: 3px; }
+  button.ctrl:hover { background: #5a5a8a; }
+  .win { color: #4caf50; font-size: 20px; font-weight: bold; }
+  .info { margin: 5px 0; font-size: 16px; }
+  .lang-switch { display: flex; gap: 5px; margin: 10px 0; }
+  .lang-switch button { padding: 6px 12px; background: #4a4a6a; color: #fff; border: 2px solid transparent; border-radius: 5px; cursor: pointer; font-weight: bold; }
+  .lang-switch button.active { background: #ff9800; color: #000; border-color: #fff; }
+  .modal-bg { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); z-index: 100; align-items: center; justify-content: center; }
+  .modal-bg.show { display: flex; }
+  .modal { background: #2a2a4a; padding: 25px; border-radius: 10px; max-width: 400px; max-height: 80vh; overflow-y: auto; color: #fff; text-align: left; }
+  .modal h2 { margin-top: 0; text-align: center; }
+  .modal table.stats { width: 100%; background: transparent; border: none; margin: 10px 0; }
+  .modal table.stats td { background: transparent; color: #fff; border: 1px solid #444; font-size: 14px; padding: 5px; }
+  .confetti { position: fixed; width: 10px; height: 10px; top: -20px; z-index: 200; pointer-events: none; animation: fall linear forwards; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+`;
+document.head.appendChild(style);
+
+// ====== CREAR ESTRUCTURA ======
+function el(tag, props) {
+  const e = document.createElement(tag);
+  if (props) Object.assign(e, props);
+  return e;
+}
+
+document.body.appendChild(el('h1', { id: 'title', innerText: t('title') }));
+
+const langSwitch = el('div', { className: 'lang-switch' });
+const btnES = el('button', { innerText: '🇪🇸 ES', id: 'btnES' });
+const btnEN = el('button', { innerText: '🇬🇧 EN', id: 'btnEN' });
+btnES.onclick = () => setLang('es');
+btnEN.onclick = () => setLang('en');
+langSwitch.appendChild(btnES);
+langSwitch.appendChild(btnEN);
+document.body.appendChild(langSwitch);
+
+document.body.appendChild(el('div', { className: 'info', id: 'infoBar' }));
+document.body.appendChild(el('div', { id: 'ctrls' }));
+document.body.appendChild(el('div', { className: 'instructions', id: 'instructions', innerText: t('instructions') }));
+document.body.appendChild(el('div', { id: 'board' }));
+document.body.appendChild(el('div', { id: 'msg' }));
+
+const modalBg = el('div', { className: 'modal-bg', id: 'statsModal' });
+modalBg.appendChild(el('div', { className: 'modal', id: 'modalContent' }));
+document.body.appendChild(modalBg);
+
+// ====== GENERADOR ======
+function makeRng(seed) {
+  let s = seed | 0;
+  return function() { s = (s * 1103515245 + 12345) & 0x7fffffff; return s / 0x7fffffff; };
+}
+function shuffle(arr, rand) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function generateIslands(size, numIslands, rand) {
+  const islands = [];
+  const positions = new Set();
+  
+  for (let i = 0; i < numIslands; i++) {
+    let r, c, key;
+    let attempts = 0;
+    do {
+      r = Math.floor(rand() * size);
+      c = Math.floor(rand() * size);
+      key = r + ',' + c;
+      attempts++;
+      if (attempts > 100) break;
+    } while (positions.has(key));
+    
+    if (attempts <= 100) {
+      positions.add(key);
+      islands.push({ r, c, degree: 0 });
+    }
+  }
+  
+  return islands;
+}
+
+function canConnect(islands, i1, i2) {
+  if (i1.r === i2.r) {
+    const minC = Math.min(i1.c, i2.c);
+    const maxC = Math.max(i1.c, i2.c);
+    for (const isl of islands) {
+      if (isl.r === i1.r && isl.c > minC && isl.c < maxC) return false;
+    }
+    return true;
+  }
+  if (i1.c === i2.c) {
+    const minR = Math.min(i1.r, i2.r);
+    const maxR = Math.max(i1.r, i2.r);
+    for (const isl of islands) {
+      if (isl.c === i1.c && isl.r > minR && isl.r < maxR) return false;
+    }
+    return true;
+  }
+  return false;
+}
+
+function bridgesCross(i1, i2, i3, i4) {
+  if (i1.r === i2.r && i3.r === i4.r) return false;
+  if (i1.c === i2.c && i3.c === i4.c) return false;
+  
+  if (i1.r === i2.r && i3.c === i4.c) {
+    const hIsland = i1, vIsland1 = i3, vIsland2 = i4;
+    const minC = Math.min(vIsland1.c, vIsland2.c);
+    const maxC = Math.max(vIsland1.c, vIsland2.c);
+    const minR = Math.min(vIsland1.r, vIsland2.r);
+    const maxR = Math.max(vIsland1.r, vIsland2.r);
+    
+    if (hIsland.c > minC && hIsland.c < maxC && vIsland1.r < hIsland.r && vIsland2.r > hIsland.r) return true;
+    if (hIsland.c > minC && hIsland.c < maxC && vIsland1.r > hIsland.r && vIsland2.r < hIsland.r) return true;
+  }
+  
+  if (i1.c === i2.c && i3.r === i4.r) {
+    return bridgesCross(i3, i4, i1, i2);
+  }
+  
+  return false;
+}
+
+function generateSolution(islands, rand) {
+  const bridges = [];
+  const degrees = islands.map(() => 0);
+  const maxDegree = islands.map(isl => isl.degree);
+  
+  const possibleConnections = [];
+  for (let i = 0; i < islands.length; i++) {
+    for (let j = i + 1; j < islands.length; j++) {
+      if (canConnect(islands, islands[i], islands[j])) {
+        possibleConnections.push([i, j]);
+      }
+    }
+  }
+  
+  shuffle(possibleConnections, rand);
+  
+  for (const [i, j] of possibleConnections) {
+    if (degrees[i] < maxDegree[i] && degrees[j] < maxDegree[j]) {
+      let crosses = false;
+      for (const bridge of bridges) {
+        if (bridgesCross(islands[i], islands[j], islands[bridge[0]], islands[bridge[1]])) {
+          crosses = true;
+          break;
+        }
+      }
+      
+      if (!crosses) {
+        const numBridges = Math.min(2, maxDegree[i] - degrees[i], maxDegree[j] - degrees[j]);
+        if (numBridges > 0) {
+          bridges.push([i, j, numBridges]);
+          degrees[i] += numBridges;
+          degrees[j] += numBridges;
+        }
+      }
+    }
+  }
+  
+  return bridges;
+}
+
+function generate(level) {
+  const rand = makeRng(level * 7919 + 42);
+  
+  let size, numIslands;
+  if (level <= 25) { size = 6; numIslands = 6 + Math.floor(level / 5); }
+  else if (level <= 50) { size = 7; numIslands = 8 + Math.floor((level - 25) / 4); }
+  else if (level <= 75) { size = 8; numIslands = 10 + Math.floor((level - 50) / 4); }
+  else { size = 9; numIslands = 12 + Math.floor((level - 75) / 4); }
+  
+  let islands, solution;
+  let attempts = 0;
+  
+  do {
+    islands = generateIslands(size, numIslands, rand);
+    
+    for (const isl of islands) {
+      isl.degree = Math.floor(rand() * 4) + 2;
+    }
+    
+    solution = generateSolution(islands, rand);
+    attempts++;
+    
+    if (attempts > 50) break;
+  } while (solution.length === 0);
+  
+  return { islands, solution, size };
+}
+
+// ====== ESTADO ======
+let level = 1, islands = null, solution = null, currentBridges = null, size = 0;
+let selectedIsland = null, won = false, hints = 3, history = [];
+let timerId = null, startTime = 0, elapsed = 0;
+
+function saveGame() {
+  try {
+    localStorage.setItem('hashi_save', JSON.stringify({
+      level, islands, solution, currentBridges, size, hints, elapsed, won
+    }));
+  } catch(e){}
+}
+function loadGame() {
+  try {
+    const raw = localStorage.getItem('hashi_save');
+    if (!raw) return false;
+    const data = JSON.parse(raw);
+    if (!data.islands) return false;
+    level = data.level; islands = data.islands; solution = data.solution;
+    currentBridges = data.currentBridges; size = data.size;
+    hints = data.hints; elapsed = data.elapsed || 0; won = data.won || false;
+    return true;
+  } catch (e) { return false; }
+}
+function clearSave() { localStorage.removeItem('hashi_save'); }
+
+function getStats() {
+  try { return JSON.parse(localStorage.getItem('hashi_stats')) || { completed: [], bestTimes: {} }; }
+  catch (e) { return { completed: [], bestTimes: {} }; }
+}
+function saveStats(stats) { localStorage.setItem('hashi_stats', JSON.stringify(stats)); }
+
+// ====== UI ======
+function updateInfoBar() {
+  const info = document.getElementById('infoBar');
+  info.innerHTML = t('level') + ': <span id="lvl">1</span>/' + t('of') + ' 100 | ' +
+                   t('difficulty') + ': <span id="diff">' + getDiffName() + '</span> | ' +
+                   t('time') + ': <span id="time">00:00</span> | ' +
+                   t('hints') + ': <span id="hints">3</span>';
+  document.getElementById('lvl').innerText = level;
+  document.getElementById('diff').innerText = getDiffName();
+  document.getElementById('hints').innerText = hints;
+  tickTimer();
+}
+function getDiffName() {
+  return level <= 25 ? t('easy') : level <= 50 ? t('medium') : level <= 75 ? t('hard') : t('expert');
+}
+function updateButtons() {
+  const ctrls = document.getElementById('ctrls');
+  ctrls.innerHTML = '';
+  [['prev','prev()'],['reset','resetLevel()'],['next','next()'],['undo','undo()'],
+   ['hint','hint()'],['stats','showStats()']].forEach(([key, action]) => {
+    const btn = el('button', { className: 'ctrl', innerText: t(key) });
+    btn.setAttribute('onclick', action);
+    ctrls.appendChild(btn);
+  });
+}
+function updateLangButtons() {
+  document.getElementById('btnES').classList.toggle('active', currentLang === 'es');
+  document.getElementById('btnEN').classList.toggle('active', currentLang === 'en');
+}
+function updateMsg() {
+  const msgEl = document.getElementById('msg');
+  if (won) {
+    const totalTime = getCurrentElapsed();
+    const m = String(Math.floor(totalTime/60)).padStart(2,'0');
+    const ss = String(totalTime%60).padStart(2,'0');
+    const timeStr = m + ':' + ss;
+    msgEl.innerText = level === 100 ? t('allComplete', { time: timeStr }) : t('levelComplete', { level, time: timeStr });
+    msgEl.className = 'win';
+  } else {
+    msgEl.innerText = '';
+    msgEl.className = '';
+  }
+}
+function renderStatsModal() {
+  const modal = document.getElementById('modalContent');
+  const stats = getStats();
+  let html = '<h2>' + t('statsTitle') + '</h2>';
+  html += '<p><strong>' + t('completed') + ':</strong> ' + stats.completed.length + '/100</p>';
+  const completed = stats.completed.slice().sort((a,b) => a-b);
+  if (completed.length > 0) html += '<p><strong>' + t('progress') + ':</strong> ' + completed.join(', ') + '</p>';
+  const times = Object.entries(stats.bestTimes).sort((a,b) => a[0]-b[0]);
+  if (times.length > 0) {
+    html += '<h3>' + t('bestTimes') + '</h3><table class="stats"><tr><th>' + t('colLevel') + '</th><th>' + t('colTime') + '</th></tr>';
+    for (const [lvl, tm] of times) {
+      html += '<tr><td>' + lvl + '</td><td>' + String(Math.floor(tm/60)).padStart(2,'0') + ':' + String(tm%60).padStart(2,'0') + '</td></tr>';
+    }
+    html += '</table>';
+  } else html += '<p>' + t('noTimes') + '</p>';
+  html += '<div style="text-align:center; margin-top:15px;"><button class="ctrl" onclick="closeStats()">' + t('close') + '</button> <button class="ctrl" onclick="clearStats()" style="background:#d32f2f">' + t('clearAll') + '</button></div>';
+  modal.innerHTML = html;
+}
+
+// ====== JUEGO ======
+function loadLevel(lvl) {
+  lvl = Math.max(1, Math.min(100, lvl));
+  level = lvl; won = false; hints = 3; history = [];
+  
+  const gen = generate(lvl);
+  islands = gen.islands; solution = gen.solution; size = gen.size;
+  currentBridges = [];
+  selectedIsland = null;
+  
+  updateInfoBar();
+  if (timerId) clearInterval(timerId);
+  startTime = Date.now(); elapsed = 0;
+  timerId = setInterval(tickTimer, 1000);
+  tickTimer();
+  draw(); saveGame();
+  document.getElementById('msg').innerText = '';
+  document.getElementById('msg').className = '';
+}
+
+function tickTimer() {
+  const total = elapsed + Math.floor((Date.now() - startTime) / 1000);
+  const timeEl = document.getElementById('time');
+  if (timeEl) timeEl.innerText = String(Math.floor(total/60)).padStart(2,'0') + ':' + String(total%60).padStart(2,'0');
+}
+function getCurrentElapsed() { return elapsed + Math.floor((Date.now() - startTime) / 1000); }
+
+function restoreGame() {
+  selectedIsland = null; history = [];
+  updateInfoBar();
+  if (timerId) clearInterval(timerId);
+  startTime = Date.now();
+  if (!won) timerId = setInterval(tickTimer, 1000);
+  tickTimer(); draw(); updateMsg();
+}
+
+function pushHistory() {
+  history.push({ currentBridges: currentBridges.map(b => b.slice()), hints });
+  if (history.length > 50) history.shift();
+}
+function undo() {
+  if (won || history.length === 0) return;
+  const prev = history.pop();
+  currentBridges = prev.currentBridges; hints = prev.hints;
+  document.getElementById('hints').innerText = hints;
+  draw(); saveGame();
+}
+
+function getIslandDegree(idx) {
+  let degree = 0;
+  for (const bridge of currentBridges) {
+    if (bridge[0] === idx || bridge[1] === idx) degree += bridge[2];
+  }
+  return degree;
+}
+
+function hasError(idx) {
+  const degree = getIslandDegree(idx);
+  return degree > islands[idx].degree;
+}
+
+function isConnected() {
+  if (islands.length === 0) return true;
+  
+  const visited = new Set();
+  const queue = [0];
+  visited.add(0);
+  
+  while (queue.length > 0) {
+    const current = queue.shift();
+    
+    for (const bridge of currentBridges) {
+      let neighbor = -1;
+      if (bridge[0] === current) neighbor = bridge[1];
+      else if (bridge[1] === current) neighbor = bridge[0];
+      
+      if (neighbor !== -1 && !visited.has(neighbor)) {
+        visited.add(neighbor);
+        queue.push(neighbor);
+      }
+    }
+  }
+  
+  return visited.size === islands.length;
+}
+
+function draw() {
+  const board = document.getElementById('board');
+  board.innerHTML = '';
+  board.style.width = (size * 60 + 20) + 'px';
+  board.style.height = (size * 60 + 20) + 'px';
+  
+  for (const bridge of currentBridges) {
+    const i1 = islands[bridge[0]];
+    const i2 = islands[bridge[1]];
+    const numBridges = bridge[2];
+    
+    const bridgeEl = el('div', { className: 'bridge' });
+    
+    if (i1.r === i2.r) {
+      const minC = Math.min(i1.c, i2.c);
+      const maxC = Math.max(i1.c, i2.c);
+      bridgeEl.style.left = (minC * 60 + 30) + 'px';
+      bridgeEl.style.top = (i1.r * 60 + 28) + 'px';
+      bridgeEl.style.width = ((maxC - minC) * 60) + 'px';
+      bridgeEl.style.height = numBridges === 1 ? '4px' : '12px';
+      if (numBridges === 2) bridgeEl.classList.add('double2');
+    } else {
+      const minR = Math.min(i1.r, i2.r);
+      const maxR = Math.max(i1.r, i2.r);
+      bridgeEl.style.left = (i1.c * 60 + 28) + 'px';
+      bridgeEl.style.top = (minR * 60 + 30) + 'px';
+      bridgeEl.style.width = numBridges === 1 ? '4px' : '12px';
+      bridgeEl.style.height = ((maxR - minR) * 60) + 'px';
+      if (numBridges === 2) bridgeEl.classList.add('double1');
+    }
+    
+    board.appendChild(bridgeEl);
+  }
+  
+  for (let i = 0; i < islands.length; i++) {
+    const isl = islands[i];
+    const islandEl = el('div', { className: 'island', innerText: isl.degree });
+    islandEl.style.left = (isl.c * 60 + 10) + 'px';
+    islandEl.style.top = (isl.r * 60 + 10) + 'px';
+    
+    const degree = getIslandDegree(i);
+    if (degree === isl.degree && isConnected()) islandEl.classList.add('complete');
+    else if (hasError(i)) islandEl.classList.add('error');
+    
+    if (selectedIsland === i) islandEl.classList.add('selected');
+    
+    const idx = i;
+    islandEl.onclick = function() { selectIsland(idx); };
+    islandEl.oncontextmenu = function(e) { e.preventDefault(); removeBridge(idx); };
+    
+    board.appendChild(islandEl);
+  }
+}
+
+function selectIsland(idx) {
+  if (won) return;
+  
+  if (selectedIsland === null) {
+    selectedIsland = idx;
+    draw();
+  } else if (selectedIsland === idx) {
+    selectedIsland = null;
+    draw();
+  } else {
+    addBridge(selectedIsland, idx);
+    selectedIsland = null;
+  }
+}
+
+function addBridge(i1, i2) {
+  if (!canConnect(islands, i1, i2)) return;
+  
+  pushHistory();
+  
+  const existing = currentBridges.find(b => (b[0] === i1 && b[1] === i2) || (b[0] === i2 && b[1] === i1));
+  
+  if (existing) {
+    if (existing[2] < 2) {
+      const deg1 = getIslandDegree(i1);
+      const deg2 = getIslandDegree(i2);
+      if (deg1 < islands[i1].degree && deg2 < islands[i2].degree) {
+        existing[2]++;
+      }
+    }
+  } else {
+    const deg1 = getIslandDegree(i1);
+    const deg2 = getIslandDegree(i2);
+    if (deg1 < islands[i1].degree && deg2 < islands[i2].degree) {
+      currentBridges.push([i1, i2, 1]);
+    }
+  }
+  
+  draw(); checkWin(); saveGame();
+}
+
+function removeBridge(idx) {
+  pushHistory();
+  
+  const bridgeIdx = currentBridges.findIndex(b => b[0] === idx || b[1] === idx);
+  if (bridgeIdx !== -1) {
+    if (currentBridges[bridgeIdx][2] > 1) {
+      currentBridges[bridgeIdx][2]--;
+    } else {
+      currentBridges.splice(bridgeIdx, 1);
+    }
+  }
+  
+  draw(); saveGame();
+}
+
+function checkWin() {
+  for (let i = 0; i < islands.length; i++) {
+    if (getIslandDegree(i) !== islands[i].degree) return;
+  }
+  
+  if (!isConnected()) return;
+  
+  won = true; clearInterval(timerId);
+  const totalTime = getCurrentElapsed();
+  const stats = getStats();
+  if (!stats.completed.includes(level)) stats.completed.push(level);
+  if (!stats.bestTimes[level] || totalTime < stats.bestTimes[level]) stats.bestTimes[level] = totalTime;
+  saveStats(stats); clearSave();
+  updateMsg(); launchConfetti();
+}
+
+function hint() {
+  if (won) return;
+  if (hints <= 0) {
+    document.getElementById('msg').innerText = t('noHints');
+    setTimeout(() => { if (!won) document.getElementById('msg').innerText = ''; }, 2000);
+    return;
+  }
+  
+  for (const solBridge of solution) {
+    const existing = currentBridges.find(b => 
+      (b[0] === solBridge[0] && b[1] === solBridge[1]) || 
+      (b[0] === solBridge[1] && b[1] === solBridge[0])
+    );
+    
+    if (!existing || existing[2] < solBridge[2]) {
+      pushHistory();
+      if (existing) {
+        existing[2] = solBridge[2];
+      } else {
+        currentBridges.push(solBridge.slice());
+      }
+      hints--;
+      document.getElementById('hints').innerText = hints;
+      draw(); checkWin(); saveGame();
+      return;
+    }
+  }
+}
+
+function prev() { if (level > 1) { clearSave(); loadLevel(level - 1); } }
+function next() { if (level < 100) { clearSave(); loadLevel(level + 1); } }
+function resetLevel() { clearSave(); loadLevel(level); }
+
+function showStats() {
+  renderStatsModal();
+  document.getElementById('statsModal').classList.add('show');
+}
+function closeStats() { document.getElementById('statsModal').classList.remove('show'); }
+function clearStats() {
+  if (confirm(t('clearConfirm'))) {
+    localStorage.removeItem('hashi_stats'); localStorage.removeItem('hashi_save');
+    closeStats(); loadLevel(1);
+  }
+}
+
+function launchConfetti() {
+  const colors = ['#f44336','#e91e63','#9c27b0','#3f51b5','#2196f3','#00bcd4','#4caf50','#ffeb3b','#ff9800','#ff5722'];
+  for (let i = 0; i < 80; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+    c.style.animationDuration = (2 + Math.random() * 2) + 's';
+    c.style.animationDelay = Math.random() * 0.5 + 's';
+    c.style.width = (6 + Math.random() * 8) + 'px';
+    c.style.height = (6 + Math.random() * 8) + 'px';
+    c.style.borderRadius = Math.random() < 0.5 ? '50%' : '0';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 5000);
+  }
+}
+
+// INICIO
+updateLangButtons();
+updateButtons();
+if (loadGame()) restoreGame(); else loadLevel(1);
+</script>
+</body>
+</html>
+</body>
+</html>

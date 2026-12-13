@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1a1a2e">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>in</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+</head>
+<body>
+&lt;!DOCTYPE html&gt;
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1a1a2e">
+<title>
+🎮 Centro de Juegos
+</title>
+</head>
+<body>
+<script>
+document.body.innerHTML = '';
+document.body.style.cssText = 'font-family:Arial,sans-serif; background:linear-gradient(135deg,#1a1a2e,#16213e); color:#fff; display:flex; flex-direction:column; align-items:center; padding:20px; margin:0; min-height:100vh;';
+
+const translations = {
+  es: {
+    title: '🎮 Centro de Juegos',
+    subtitle: '6 juegos de lógica, 600 niveles para desafiar tu mente',
+    play: '▶ Jugar',
+    random: '🎲 Juego aleatorio',
+    stats: '📊 Estadísticas globales',
+    totalLevels: 'Niveles completados',
+    totalGames: 'Juegos jugados',
+    bestTime: 'Mejor tiempo total',
+    gamesList: {
+      sudoku: { name: '🧩 Sudoku', desc: 'Completá la grilla 9x9 con números del 1 al 9 sin repetir en filas, columnas ni bloques.' },
+      kakuro: { name: '🔢 Kakuro', desc: 'Crucigrama numérico: rellená celdas para que las sumas coincidan con las pistas.' },
+      hashi: { name: '🌉 Hashi', desc: 'Conectá las islas con puentes según el número indicado en cada una.' },
+      crossword: { name: '📝 Crucigrama', desc: 'Completá las palabras según las pistas horizontales y verticales.' },
+      nonogram: { name: '🎨 Nonograma', desc: 'Pintá celdas según las pistas numéricas para revelar una imagen.' },
+      mines: { name: '💣 Buscaminas', desc: 'Descubrí todas las celdas sin pisar las minas escondidas.' }
+    }
+  },
+  en: {
+    title: '🎮 Games Hub',
+    subtitle: '6 logic games, 600 levels to challenge your mind',
+    play: '▶ Play',
+    random: '🎲 Random game',
+    stats: '📊 Global statistics',
+    totalLevels: 'Levels completed',
+    totalGames: 'Games played',
+    bestTime: 'Best total time',
+    gamesList: {
+      sudoku: { name: '🧩 Sudoku', desc: 'Fill the 9x9 grid with numbers 1-9 without repeating in rows, columns or blocks.' },
+      kakuro: { name: '🔢 Kakuro', desc: 'Number crossword: fill cells so sums match the clues.' },
+      hashi: { name: '🌉 Hashi', desc: 'Connect islands with bridges according to the number on each one.' },
+      crossword: { name: '📝 Crossword', desc: 'Complete words according to horizontal and vertical clues.' },
+      nonogram: { name: '🎨 Nonogram', desc: 'Paint cells according to number clues to reveal a picture.' },
+      mines: { name: '💣 Minesweeper', desc: 'Reveal all cells without stepping on hidden mines.' }
+    }
+  }
+};
+
+let currentLang = localStorage.getItem('menu_lang') || 'es';
+function t(key) {
+  const keys = key.split('.');
+  let val = translations[currentLang];
+  for (const k of keys) {
+    if (val && typeof val === 'object') val = val[k];
+    else return key;
+  }
+  return val || key;
+}
+
+function setLang(lang) {
+  if (currentLang === lang) return;
+  localStorage.setItem('menu_lang', lang);
+  location.reload();
+}
+
+const style = document.createElement('style');
+style.innerText = `
+  h1 { margin: 10px 0; font-size: 36px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+  .subtitle { font-size: 16px; margin-bottom: 20px; opacity: 0.9; text-align: center; }
+  .lang-switch { display: flex; gap: 5px; margin: 10px 0; }
+  .lang-switch button { padding: 6px 12px; background: #4a4a6a; color: #fff; border: 2px solid transparent; border-radius: 5px; cursor: pointer; font-weight: bold; }
+  .lang-switch button.active { background: #ff9800; color: #000; border-color: #fff; }
+  .random-link { display: inline-block; padding: 12px 24px; background: linear-gradient(135deg,#ff9800,#f57c00); color: #000; border-radius: 8px; font-weight: bold; font-size: 16px; margin: 15px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.3); text-decoration: none; transition: transform 0.2s; }
+  .random-link:hover { transform: translateY(-2px); }
+  .games-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 1000px; width: 100%; margin: 20px 0; }
+  .game-card { background: rgba(255,255,255,0.08); border: 2px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 20px; text-align: center; transition: all 0.3s; text-decoration: none; color: #fff; display: block; }
+  .game-card:hover { transform: translateY(-5px); background: rgba(255,255,255,0.15); border-color: #ff9800; box-shadow: 0 8px 20px rgba(255,152,0,0.3); }
+  .game-card h2 { margin: 0 0 10px 0; font-size: 24px; }
+  .game-card p { margin: 0 0 15px 0; font-size: 14px; opacity: 0.85; min-height: 40px; }
+  .game-card .play-btn { display: inline-block; background: #4caf50; color: #fff; padding: 10px 24px; border-radius: 6px; font-weight: bold; font-size: 15px; text-decoration: none; }
+  .game-card .play-btn:hover { background: #45a049; }
+  .game-card .progress { margin-top: 10px; font-size: 13px; color: #ffeb3b; }
+  .stats-box { background: rgba(255,255,255,0.08); border: 2px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 20px; max-width: 600px; width: 100%; margin: 20px 0; }
+  .stats-box h2 { margin-top: 0; text-align: center; color: #ffeb3b; }
+  .stats-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .stats-row:last-child { border-bottom: none; }
+  .stats-row .label { font-weight: bold; }
+  .stats-row .value { color: #4caf50; font-weight: bold; }
+  .total-big { text-align: center; font-size: 48px; color: #ff9800; font-weight: bold; margin: 10px 0; }
+  .footer { margin-top: 30px; font-size: 12px; opacity: 0.6; text-align: center; }
+`;
+document.head.appendChild(style);
+
+function el(tag, props) {
+  const e = document.createElement(tag);
+  if (props) Object.assign(e, props);
+  return e;
+}
+
+function getGameStats(storageKey) {
+  try {
+    const raw = localStorage.getItem(storageKey);
+    if (!raw) return { completed: [], bestTimes: {} };
+    return JSON.parse(raw);
+  } catch (e) { return { completed: [], bestTimes: {} }; }
+}
+
+document.body.appendChild(el('h1', { innerText: t('title') }));
+document.body.appendChild(el('div', { className: 'subtitle', innerText: t('subtitle') }));
+
+const langSwitch = el('div', { className: 'lang-switch' });
+const btnES = el('button', { innerText: '🇪🇸 ES' });
+const btnEN = el('button', { innerText: '🇬🇧 EN' });
+btnES.onclick = function() { setLang('es'); };
+btnEN.onclick = function() { setLang('en'); };
+if (currentLang === 'es') btnES.classList.add('active');
+else btnEN.classList.add('active');
+langSwitch.appendChild(btnES);
+langSwitch.appendChild(btnEN);
+document.body.appendChild(langSwitch);
+
+const games = [
+  { key: 'sudoku', file: 'sudoku.html', storage: 'sudoku_stats' },
+  { key: 'kakuro', file: 'kakuro.html', storage: 'kakuro_stats' },
+  { key: 'hashi', file: 'hashi.html', storage: 'hashi_stats' },
+  { key: 'crossword', file: 'crucigrama.html', storage: 'crossword_stats' },
+  { key: 'nonogram', file: 'nonograma.html', storage: 'nonogram_stats' },
+  { key: 'mines', file: 'buscaminas.html', storage: 'mines_stats' }
+];
+
+const randomGame = games[Math.floor(Math.random() * games.length)];
+const randomLink = el('a', { className: 'random-link', href: randomGame.file, innerText: t('random') + ' → ' + t('gamesList.' + randomGame.key + '.name') });
+document.body.appendChild(randomLink);
+
+const grid = el('div', { className: 'games-grid' });
+let totalCompleted = 0, totalTime = 0, gamesPlayed = 0;
+
+for (const game of games) {
+  const stats = getGameStats(game.storage);
+  const completed = stats.completed.length;
+  totalCompleted += completed;
+  const times = Object.values(stats.bestTimes);
+  totalTime += times.reduce((a, b) => a + b, 0);
+  if (completed > 0) gamesPlayed++;
+  
+  const card = el('a', { className: 'game-card', href: game.file });
+  
+  card.appendChild(el('h2', { innerText: t('gamesList.' + game.key + '.name') }));
+  card.appendChild(el('p', { innerText: t('gamesList.' + game.key + '.desc') }));
+  card.appendChild(el('span', { className: 'play-btn', innerText: t('play') }));
+  card.appendChild(el('div', { className: 'progress', innerText: '⭐ ' + completed + '/100' }));
+  
+  grid.appendChild(card);
+}
+document.body.appendChild(grid);
+
+const statsBox = el('div', { className: 'stats-box' });
+statsBox.appendChild(el('h2', { innerText: t('stats') }));
+statsBox.appendChild(el('div', { className: 'total-big', innerText: totalCompleted + '/600' }));
+
+const rows = [
+  [t('totalLevels'), totalCompleted + ' / 600'],
+  [t('totalGames'), gamesPlayed + ' / 6'],
+  [t('bestTime'), formatTime(totalTime)]
+];
+
+for (const [label, value] of rows) {
+  const row = el('div', { className: 'stats-row' });
+  row.appendChild(el('span', { className: 'label', innerText: label }));
+  row.appendChild(el('span', { className: 'value', innerText: value }));
+  statsBox.appendChild(row);
+}
+document.body.appendChild(statsBox);
+
+document.body.appendChild(el('div', { className: 'footer', innerText: '🎮 6 juegos • 600 niveles • 100% offline' }));
+
+function formatTime(seconds) {
+  if (seconds === 0) return '--:--:--';
+  const h = Math.floor(seconds / 3600);
+  const m = Math.floor((seconds % 3600) / 60);
+  const s = seconds % 60;
+  if (h > 0) return h + ':' + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+  return String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+}
+</script>
+</body>
+</html>
+</body>
+</html>

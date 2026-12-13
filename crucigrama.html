@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>in</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+</head>
+<body>
+&lt;!DOCTYPE html&gt;
+<html>
+<head>
+<meta charset="UTF-8">
+<title>
+Crucigrama
+</title>
+</head>
+<body>
+<script>
+document.body.innerHTML = '';
+document.body.style.cssText = 'font-family:Arial,sans-serif; background:#1a1a2e; color:#fff; display:flex; flex-direction:column; align-items:center; padding:20px; margin:0;';
+
+// ====== TRADUCCIONES ======
+const translations = {
+  es: {
+    title: '📝 Crucigrama - 100 Niveles',
+    level: 'Nivel', difficulty: 'Dificultad', time: 'Tiempo', hints: '💡 Pistas',
+    easy: 'Fácil', medium: 'Medio', hard: 'Difícil', expert: 'Experto',
+    prev: '◀ Anterior', reset: '🔄 Reiniciar', next: 'Siguiente ▶',
+    undo: '↶ Deshacer', hint: '💡 Pista', stats: '📊 Estadísticas',
+    noHints: 'Sin pistas disponibles',
+    levelComplete: '🎉 ¡Nivel {level} completado en {time}!',
+    allComplete: '🏆 ¡Completaste los 100 niveles en {time}!',
+    statsTitle: '📊 Estadísticas', completed: 'Niveles completados',
+    progress: 'Progreso', bestTimes: 'Mejores tiempos',
+    colLevel: 'Nivel', colTime: 'Tiempo', noTimes: 'Aún no hay tiempos registrados.',
+    close: 'Cerrar', clearAll: '🗑️ Borrar todo',
+    clearConfirm: '¿Borrar todas las estadísticas y la partida guardada?', of: 'de',
+    horizontal: 'Horizontales', vertical: 'Verticales',
+    instructions: 'Escribí las letras según las pistas. Click en una celda para seleccionarla. (📖 {count} palabras disponibles)'
+  },
+  en: {
+    title: '📝 Crossword - 100 Levels',
+    level: 'Level', difficulty: 'Difficulty', time: 'Time', hints: '💡 Hints',
+    easy: 'Easy', medium: 'Medium', hard: 'Hard', expert: 'Expert',
+    prev: '◀ Previous', reset: '🔄 Reset', next: 'Next ▶',
+    undo: '↶ Undo', hint: '💡 Hint', stats: '📊 Stats',
+    noHints: 'No hints available',
+    levelComplete: '🎉 Level {level} completed in {time}!',
+    allComplete: '🏆 You completed all 100 levels in {time}!',
+    statsTitle: '📊 Statistics', completed: 'Levels completed',
+    progress: 'Progress', bestTimes: 'Best times',
+    colLevel: 'Level', colTime: 'Time', noTimes: 'No times recorded yet.',
+    close: 'Close', clearAll: '🗑️ Clear all',
+    clearConfirm: 'Delete all statistics and saved game?', of: 'of',
+    horizontal: 'Across', vertical: 'Down',
+    instructions: 'Type letters according to clues. Click a cell to select it. (📖 {count} words available)'
+  }
+};
+
+let currentLang = localStorage.getItem('crossword_lang') || 'es';
+function t(key, params) {
+  let text = translations[currentLang][key] || translations['es'][key] || key;
+  if (params) Object.keys(params).forEach(k => text = text.replace('{' + k + '}', params[k]));
+  return text;
+}
+
+// ====== CAMBIO DE IDIOMA (con reload) ======
+function setLang(lang) {
+  if (currentLang === lang) return;
+  localStorage.setItem('crossword_lang', lang);
+  location.reload();
+}
+
+// ====== DICCIONARIO AMPLIADO ======
+const WORDS = {
+  es: [
+    { word: 'SOL', def: 'Estrella que ilumina el día' },
+    { word: 'LUNA', def: 'Satélite natural de la Tierra' },
+    { word: 'MAR', def: 'Gran masa de agua salada' },
+    { word: 'RIO', def: 'Corriente de agua dulce' },
+    { word: 'LAGO', def: 'Gran extensión de agua dulce' },
+    { word: 'CIELO', def: 'Espacio que vemos sobre nosotros' },
+    { word: 'NUBE', def: 'Masa de vapor en el cielo' },
+    { word: 'LLUVIA', def: 'Agua que cae de las nubes' },
+    { word: 'NIEVE', def: 'Precipitación blanca y fría' },
+    { word: 'VIENTO', def: 'Aire en movimiento' },
+    { word: 'FUEGO', def: 'Combustión con llama y calor' },
+    { word: 'TIERRA', def: 'Tercer planeta del sistema solar' },
+    { word: 'MONTE', def: 'Elevación natural del terreno' },
+    { word: 'VALLE', def: 'Terreno bajo entre montañas' },
+    { word: 'BOSQUE', def: 'Gran extensión de árboles' },
+    { word: 'PLAYA', def: 'Orilla del mar con arena' },
+    { word: 'ISLA', def: 'Tierra rodeada de agua' },
+    { word: 'FLOR', def: 'Parte colorida de una planta' },
+    { word: 'ARBOL', def: 'Planta grande con tronco' },
+    { word: 'HIERBA', def: 'Planta pequeña y verde' },
+    { word: 'HOJA', def: 'Parte verde de la planta' },
+    { word: 'RAIZ', def: 'Parte de la planta bajo tierra' },
+    { word: 'SEMILLA', def: 'Origina una nueva planta' },
+    { word: 'FRUTO', def: 'Producto comestible de la planta' },
+    { word: 'ROCA', def: 'Piedra grande y dura' },
+    { word: 'ARENA', def: 'Granitos finos en la playa' },
+    { word: 'PERRO', def: 'Animal doméstico que ladra' },
+    { word: 'GATO', def: 'Animal doméstico que maúlla' },
+    { word: 'CABALLO', def: 'Animal grande para montar' },
+    { word: 'VACA', def: 'Animal que da leche' },
+    { word: 'TORO', def: 'Macho de la vaca' },
+    { word: 'CERDO', def: 'Animal rosado de granja' },
+    { word: 'OVEJA', def: 'Animal que da lana' },
+    { word: 'CABRA', def: 'Animal rumiante con cuernos' },
+    { word: 'POLLO', def: 'Ave de corral' },
+    { word: 'PATO', def: 'Ave que nada en el agua' },
+    { word: 'GALLINA', def: 'Ave que pone huevos' },
+    { word: 'GALLO', def: 'Macho de la gallina' },
+    { word: 'LEON', def: 'Rey de la selva' },
+    { word: 'TIGRE', def: 'Felino de rayas naranjas' },
+    { word: 'OSO', def: 'Animal grande y peludo' },
+    { word: 'LOBO', def: 'Primo salvaje del perro' },
+    { word: 'ZORRO', def: 'Animal astuto de cola roja' },
+    { word: 'RATA', def: 'Roedor de ciudad' },
+    { word: 'RATON', def: 'Roedor pequeño' },
+    { word: 'PEZ', def: 'Animal que vive en el agua' },
+    { word: 'AGUILA', def: 'Ave rapaz de gran tamaño' },
+    { word: 'SERPIENTE', def: 'Reptil sin patas' },
+    { word: 'TORTUGA', def: 'Animal con caparazón' },
+    { word: 'RANA', def: 'Anfibio que salta' },
+    { word: 'MARIPOSA', def: 'Insecto con alas coloridas' },
+    { word: 'ABEJA', def: 'Insecto que hace miel' },
+    { word: 'HORMIGA', def: 'Insecto pequeño y trabajador' },
+    { word: 'MOSCA', def: 'Insecto que vuela y molesta' },
+    { word: 'ARAÑA', def: 'Arácnido que teje telarañas' },
+    { word: 'PAN', def: 'Alimento hecho con harina' },
+    { word: 'SAL', def: 'Condimento blanco' },
+    { word: 'AZUCAR', def: 'Endulzante blanco' },
+    { word: 'MIEL', def: 'Dulce producido por las abejas' },
+    { word: 'ARROZ', def: 'Cereal blanco muy consumido' },
+    { word: 'CARNE', def: 'Alimento de origen animal' },
+    { word: 'HUEVO', def: 'Pone la gallina' },
+    { word: 'QUESO', def: 'Lácteo sólido' },
+    { word: 'LECHE', def: 'Bebida blanca de la vaca' },
+    { word: 'MANZANA', def: 'Fruta roja o verde' },
+    { word: 'PERA', def: 'Fruta con forma de campana' },
+    { word: 'UVA', def: 'Fruta pequeña en racimo' },
+    { word: 'TOMATE', def: 'Fruto rojo para ensalada' },
+    { word: 'PAPA', def: 'Tubérculo andino' },
+    { word: 'CEBOLLA', def: 'Bulbo que hace llorar' },
+    { word: 'AJO', def: 'Bulbo con olor fuerte' },
+    { word: 'ZANAHORIA', def: 'Raíz naranja' },
+    { word: 'SOPA', def: 'Comida líquida caliente' },
+    { word: 'ENSALADA', def: 'Plato de verduras crudas' },
+    { word: 'PASTA', def: 'Fideos o macarrones' },
+    { word: 'POSTRE', def: 'Dulce al final de la comida' },
+    { word: 'TORTA', def: 'Dulce horneado' },
+    { word: 'GALLETA', def: 'Dulce crujiente' },
+    { word: 'CHOCOLATE', def: 'Dulce de cacao' },
+    { word: 'HELADO', def: 'Postre frío y dulce' },
+    { word: 'MANO', def: 'Extremidad con dedos' },
+    { word: 'PIE', def: 'Parte inferior de la pierna' },
+    { word: 'OJO', def: 'Órgano de la vista' },
+    { word: 'BOCA', def: 'Órgano para comer y hablar' },
+    { word: 'NARIZ', def: 'Órgano del olfato' },
+    { word: 'OREJA', def: 'Órgano del oído' },
+    { word: 'CABEZA', def: 'Parte superior del cuerpo' },
+    { word: 'BRAZO', def: 'Extremidad superior' },
+    { word: 'PIERNA', def: 'Extremidad inferior' },
+    { word: 'DEDO', def: 'Cada parte de la mano' },
+    { word: 'PELO', def: 'Crece en la cabeza' },
+    { word: 'DIENTE', def: 'Sirve para morder' },
+    { word: 'LENGUA', def: 'Órgano del gusto' },
+    { word: 'LABIO', def: 'Borde de la boca' },
+    { word: 'CORAZON', def: 'Órgano que bombea sangre' },
+    { word: 'PULMON', def: 'Órgano para respirar' },
+    { word: 'HUESO', def: 'Parte dura del cuerpo' },
+    { word: 'SANGRE', def: 'Líquido rojo vital' },
+    { word: 'PIEL', def: 'Cubre el cuerpo' },
+    { word: 'CASA', def: 'Lugar donde se vive' },
+    { word: 'MESA', def: 'Mueble con patas y tablero' },
+    { word: 'SILLA', def: 'Mueble para sentarse' },
+    { word: 'CAMA', def: 'Mueble para dormir' },
+    { word: 'PUERTA', def: 'Abertura para entrar' },
+    { word: 'VENTANA', def: 'Abertura con vidrio' },
+    { word: 'COCINA', def: 'Lugar para cocinar' },
+    { word: 'BAÑO', def: 'Lugar para asearse' },
+    { word: 'SALON', def: 'Sala principal de la casa' },
+    { word: 'JARDIN', def: 'Espacio verde de la casa' },
+    { word: 'TECHO', def: 'Parte superior de la casa' },
+    { word: 'PARED', def: 'Muro vertical' },
+    { word: 'SUELO', def: 'Superficie donde pisamos' },
+    { word: 'ESCALERA', def: 'Para subir y bajar' },
+    { word: 'LLAVE', def: 'Abre la cerradura' },
+    { word: 'RELOJ', def: 'Mide el tiempo' },
+    { word: 'ESPEJO', def: 'Refleja tu imagen' },
+    { word: 'CUCHARA', def: 'Utensilio para comer sopa' },
+    { word: 'TENEDOR', def: 'Utensilio con dientes' },
+    { word: 'CUCHILLO', def: 'Utensilio para cortar' },
+    { word: 'PLATO', def: 'Recipiente plano para comida' },
+    { word: 'VASO', def: 'Recipiente para beber' },
+    { word: 'TAZA', def: 'Recipiente con asa' },
+    { word: 'BOTELLA', def: 'Recipiente alargado' },
+    { word: 'LAMPARA', def: 'Da luz en la habitación' },
+    { word: 'ALMOHADA', def: 'Se pone bajo la cabeza' },
+    { word: 'SABANA', def: 'Cubre el colchón' },
+    { word: 'MANTA', def: 'Cobija para el frío' },
+    { word: 'CAMISA', def: 'Prenda superior con botones' },
+    { word: 'PANTALON', def: 'Prenda para las piernas' },
+    { word: 'VESTIDO', def: 'Prenda femenina de una pieza' },
+    { word: 'ZAPATO', def: 'Calzado para el pie' },
+    { word: 'SOMBRERO', def: 'Cubre la cabeza' },
+    { word: 'GUANTE', def: 'Cubre la mano' },
+    { word: 'MEDIA', def: 'Cubre el pie y la pierna' },
+    { word: 'BUFANDA', def: 'Abriga el cuello' },
+    { word: 'ABRIGO', def: 'Prenda para el frío' },
+    { word: 'CHAQUETA', def: 'Prenda exterior' },
+    { word: 'FALDA', def: 'Prenda femenina sin piernas' },
+    { word: 'CINTURON', def: 'Sujeta el pantalón' },
+    { word: 'ROJO', def: 'Color de la sangre' },
+    { word: 'AZUL', def: 'Color del cielo' },
+    { word: 'VERDE', def: 'Color de las plantas' },
+    { word: 'NEGRO', def: 'Ausencia de color' },
+    { word: 'BLANCO', def: 'Color de la nieve' },
+    { word: 'AMARILLO', def: 'Color del sol' },
+    { word: 'ROSA', def: 'Color de un flamenco' },
+    { word: 'VIOLETA', def: 'Color entre azul y rojo' },
+    { word: 'GRIS', def: 'Color de la ceniza' },
+    { word: 'MARRON', def: 'Color del chocolate' },
+    { word: 'NARANJA', def: 'Color de la zanahoria' },
+    { word: 'UNO', def: 'Primer número' },
+    { word: 'DOS', def: 'Número después del uno' },
+    { word: 'TRES', def: 'Número después del dos' },
+    { word: 'CUATRO', def: 'Número después del tres' },
+    { word: 'CINCO', def: 'Número de dedos de una mano' },
+    { word: 'SEIS', def: 'Número después del cinco' },
+    { word: 'SIETE', def: 'Días tiene la semana' },
+    { word: 'OCHO', def: 'Número después del siete' },
+    { word: 'NUEVE', def: 'Número después del ocho' },
+    { word: 'DIEZ', def: 'Número de una decena' },
+    { word: 'DIA', def: 'Período de 24 horas' },
+    { word: 'NOCHE', def: 'Cuando no hay sol' },
+    { word: 'TARDE', def: 'Después del mediodía' },
+    { word: 'MANANA', def: 'Comienzo del día' },
+    { word: 'SEMANA', def: 'Siete días' },
+    { word: 'MES', def: 'Treinta días aproximadamente' },
+    { word: 'ANO', def: 'Trecientos sesenta y cinco días' },
+    { word: 'HORA', def: 'Sesenta minutos' },
+    { word: 'MINUTO', def: 'Sesenta segundos' },
+    { word: 'LUNES', def: 'Primer día de la semana' },
+    { word: 'VIERNES', def: 'Último día laboral' },
+    { word: 'PRIMAVERA', def: 'Estación de las flores' },
+    { word: 'VERANO', def: 'Estación más calurosa' },
+    { word: 'OTONO', def: 'Caen las hojas' },
+    { word: 'INVIERNO', def: 'Estación más fría' },
+    { word: 'HOMBRE', def: 'Ser humano masculino' },
+    { word: 'MUJER', def: 'Ser humano femenino' },
+    { word: 'NINO', def: 'Persona joven' },
+    { word: 'PADRE', def: 'Progenitor masculino' },
+    { word: 'MADRE', def: 'Progenitora femenina' },
+    { word: 'HIJO', def: 'Descendiente masculino' },
+    { word: 'HIJA', def: 'Descendiente femenina' },
+    { word: 'HERMANO', def: 'Hijo de los mismos padres' },
+    { word: 'ABUELO', def: 'Padre del padre o madre' },
+    { word: 'AMIGO', def: 'Persona de confianza' },
+    { word: 'VECINO', def: 'Vive cerca de ti' },
+    { word: 'REY', def: 'Gobernante de un reino' },
+    { word: 'REINA', def: 'Esposa del rey' },
+    { word: 'BEBE', def: 'Niño muy pequeño' },
+    { word: 'MEDICO', def: 'Cura enfermedades' },
+    { word: 'MAESTRO', def: 'Persona que enseña' },
+    { word: 'ALUMNO', def: 'Persona que aprende' },
+    { word: 'ABOGADO', def: 'Defiende en juicios' },
+    { word: 'PINTOR', def: 'Crea cuadros' },
+    { word: 'CANTANTE', def: 'Hace música con la voz' },
+    { word: 'ACTOR', def: 'Actúa en películas' },
+    { word: 'PILOTO', def: 'Conduce un avión' },
+    { word: 'DENTISTA', def: 'Cura los dientes' },
+    { word: 'BOMBERO', def: 'Apaga incendios' },
+    { word: 'POLICIA', def: 'Mantiene el orden' },
+    { word: 'CHOFER', def: 'Conduce un vehículo' },
+    { word: 'CARPINTERO', def: 'Trabaja con madera' },
+    { word: 'AMOR', def: 'Sentimiento de afecto' },
+    { word: 'PAZ', def: 'Ausencia de guerra' },
+    { word: 'VIDA', def: 'Existencia de los seres' },
+    { word: 'MUERTE', def: 'Fin de la vida' },
+    { word: 'ALEGRIA', def: 'Sentimiento de felicidad' },
+    { word: 'TRISTEZA', def: 'Sentimiento de pena' },
+    { word: 'MIEDO', def: 'Sentimiento de temor' },
+    { word: 'ENOJO', def: 'Sentimiento de ira' },
+    { word: 'CALMA', def: 'Estado de tranquilidad' },
+    { word: 'SUEÑO', def: 'Descanso nocturno' },
+    { word: 'COMER', def: 'Ingerir alimentos' },
+    { word: 'BEBER', def: 'Tomar líquidos' },
+    { word: 'CANTAR', def: 'Hacer música con la voz' },
+    { word: 'BAILAR', def: 'Moverse con música' },
+    { word: 'CORRER', def: 'Ir rápido con las piernas' },
+    { word: 'CAMINAR', def: 'Ir andando' },
+    { word: 'DORMIR', def: 'Descansar por la noche' },
+    { word: 'LEER', def: 'Interpretar letras escritas' },
+    { word: 'ESCRIBIR', def: 'Trazar letras' },
+    { word: 'HABLAR', def: 'Comunicarse con palabras' },
+    { word: 'PENSAR', def: 'Usar la mente' },
+    { word: 'JUGAR', def: 'Divertirse con juegos' },
+    { word: 'TRABAJAR', def: 'Realizar una labor' },
+    { word: 'ESTUDIAR', def: 'Aprender en la escuela' },
+    { word: 'CIUDAD', def: 'Gran población urbana' },
+    { word: 'PUEBLO', def: 'Población pequeña' },
+    { word: 'PARQUE', def: 'Lugar verde de recreo' },
+    { word: 'PLAZA', def: 'Espacio abierto urbano' },
+    { word: 'CALLE', def: 'Vía entre edificios' },
+    { word: 'ESCUELA', def: 'Lugar donde se estudia' },
+    { word: 'CLASE', def: 'Lección en la escuela' },
+    { word: 'IGLESIA', def: 'Templo cristiano' },
+    { word: 'HOSPITAL', def: 'Atiende enfermos' },
+    { word: 'TIENDA', def: 'Lugar para comprar' },
+    { word: 'MERCADO', def: 'Lugar de comercio' },
+    { word: 'RESTAURANTE', def: 'Lugar para comer fuera' },
+    { word: 'CINE', def: 'Lugar para ver películas' },
+    { word: 'TEATRO', def: 'Lugar para ver obras' },
+    { word: 'MUSEO', def: 'Exhibe obras de arte' },
+    { word: 'BIBLIOTECA', def: 'Lugar con muchos libros' },
+    { word: 'COCHE', def: 'Vehículo de cuatro ruedas' },
+    { word: 'AUTO', def: 'Vehículo particular' },
+    { word: 'AVION', def: 'Vehículo que vuela' },
+    { word: 'BARCO', def: 'Vehículo que navega' },
+    { word: 'TREN', def: 'Vehículo sobre rieles' },
+    { word: 'BICI', def: 'Vehículo de dos ruedas a pedal' },
+    { word: 'MOTO', def: 'Motocicleta' },
+    { word: 'BUS', def: 'Transporte público grande' },
+    { word: 'TAXI', def: 'Auto de alquiler' },
+    { word: 'MUSICA', def: 'Arte de los sonidos' },
+    { word: 'ARTE', def: 'Expresión creativa' },
+    { word: 'LIBRO', def: 'Conjunto de hojas impresas' },
+    { word: 'CARTA', def: 'Mensaje escrito en papel' },
+    { word: 'FOTO', def: 'Imagen capturada' },
+    { word: 'RADIO', def: 'Aparato que emite sonidos' },
+    { word: 'TELE', def: 'Aparato para ver programas' },
+    { word: 'CELULAR', def: 'Teléfono móvil' },
+    { word: 'RED', def: 'Conexión de computadoras' },
+    { word: 'WEB', def: 'Red mundial de información' },
+    { word: 'FUTBOL', def: 'Deporte del balón pie' },
+    { word: 'TENIS', def: 'Deporte con raqueta' },
+    { word: 'GOLF', def: 'Deporte del palo y la bola' },
+    { word: 'BOXEO', def: 'Deporte de puñetazos' },
+    { word: 'RUGBY', def: 'Deporte de balón ovalado' },
+    { word: 'NADAR', def: 'Moverse en el agua' },
+    { word: 'ESQUI', def: 'Deporte de nieve' }
+  ],
+  en: [
+    { word: 'SUN', def: 'Star that lights the day' },
+    { word: 'MOON', def: 'Natural satellite of Earth' },
+    { word: 'SEA', def: 'Large body of salt water' },
+    { word: 'RIVER', def: 'Flow of fresh water' },
+    { word: 'LAKE', def: 'Large body of fresh water' },
+    { word: 'SKY', def: 'Space above our heads' },
+    { word: 'CLOUD', def: 'Vapor mass in the sky' },
+    { word: 'RAIN', def: 'Water falling from clouds' },
+    { word: 'SNOW', def: 'White cold precipitation' },
+    { word: 'WIND', def: 'Moving air' },
+    { word: 'FIRE', def: 'Combustion with flames' },
+    { word: 'EARTH', def: 'Third planet from the sun' },
+    { word: 'MOUNTAIN', def: 'Natural elevation of land' },
+    { word: 'VALLEY', def: 'Low land between mountains' },
+    { word: 'FOREST', def: 'Large area of trees' },
+    { word: 'BEACH', def: 'Sandy shore of the sea' },
+    { word: 'ISLAND', def: 'Land surrounded by water' },
+    { word: 'FLOWER', def: 'Colorful part of a plant' },
+    { word: 'TREE', def: 'Tall plant with trunk' },
+    { word: 'GRASS', def: 'Small green plant' },
+    { word: 'LEAF', def: 'Green part of a plant' },
+    { word: 'ROOT', def: 'Underground part of plant' },
+    { word: 'SEED', def: 'Starts a new plant' },
+    { word: 'FRUIT', def: 'Edible plant product' },
+    { word: 'ROCK', def: 'Hard stone' },
+    { word: 'SAND', def: 'Fine grains at the beach' },
+    { word: 'DOG', def: 'Pet that barks' },
+    { word: 'CAT', def: 'Pet that meows' },
+    { word: 'HORSE', def: 'Large animal to ride' },
+    { word: 'COW', def: 'Animal that gives milk' },
+    { word: 'BULL', def: 'Male of the cow' },
+    { word: 'PIG', def: 'Pink farm animal' },
+    { word: 'SHEEP', def: 'Animal that gives wool' },
+    { word: 'GOAT', def: 'Ruminant with horns' },
+    { word: 'CHICKEN', def: 'Farm bird' },
+    { word: 'DUCK', def: 'Bird that swims' },
+    { word: 'HEN', def: 'Bird that lays eggs' },
+    { word: 'ROOSTER', def: 'Male of the hen' },
+    { word: 'LION', def: 'King of the jungle' },
+    { word: 'TIGER', def: 'Orange striped cat' },
+    { word: 'BEAR', def: 'Large furry animal' },
+    { word: 'WOLF', def: 'Wild cousin of the dog' },
+    { word: 'FOX', def: 'Cunning red-tailed animal' },
+    { word: 'RAT', def: 'City rodent' },
+    { word: 'MOUSE', def: 'Small rodent' },
+    { word: 'FISH', def: 'Animal that lives in water' },
+    { word: 'EAGLE', def: 'Large bird of prey' },
+    { word: 'SNAKE', def: 'Legless reptile' },
+    { word: 'TURTLE', def: 'Animal with shell' },
+    { word: 'FROG', def: 'Jumping amphibian' },
+    { word: 'BUTTERFLY', def: 'Insect with colorful wings' },
+    { word: 'BEE', def: 'Insect that makes honey' },
+    { word: 'ANT', def: 'Small hardworking insect' },
+    { word: 'FLY', def: 'Annoying flying insect' },
+    { word: 'SPIDER', def: 'Arachnid that spins webs' },
+    { word: 'BREAD', def: 'Food made from flour' },
+    { word: 'SALT', def: 'White seasoning' },
+    { word: 'SUGAR', def: 'White sweetener' },
+    { word: 'HONEY', def: 'Sweet made by bees' },
+    { word: 'RICE', def: 'Popular white grain' },
+    { word: 'MEAT', def: 'Food from animals' },
+    { word: 'EGG', def: 'Laid by the hen' },
+    { word: 'CHEESE', def: 'Solid dairy product' },
+    { word: 'MILK', def: 'White drink from cows' },
+    { word: 'APPLE', def: 'Red or green fruit' },
+    { word: 'PEAR', def: 'Bell-shaped fruit' },
+    { word: 'GRAPE', def: 'Small fruit in clusters' },
+    { word: 'TOMATO', def: 'Red fruit for salad' },
+    { word: 'POTATO', def: 'Andean tuber' },
+    { word: 'ONION', def: 'Bulb that makes you cry' },
+    { word: 'GARLIC', def: 'Strong-smelling bulb' },
+    { word: 'CARROT', def: 'Orange root vegetable' },
+    { word: 'SOUP', def: 'Hot liquid food' },
+    { word: 'SALAD', def: 'Dish of raw vegetables' },
+    { word: 'PASTA', def: 'Noodles or macaroni' },
+    { word: 'CAKE', def: 'Sweet baked dessert' },
+    { word: 'COOKIE', def: 'Crunchy sweet treat' },
+    { word: 'CHOCOLATE', def: 'Sweet made from cocoa' },
+    { word: 'ICE', def: 'Frozen dessert' },
+    { word: 'HAND', def: 'Body part with fingers' },
+    { word: 'FOOT', def: 'Lower part of the leg' },
+    { word: 'EYE', def: 'Organ of sight' },
+    { word: 'MOUTH', def: 'Organ for eating and speaking' },
+    { word: 'NOSE', def: 'Organ of smell' },
+    { word: 'EAR', def: 'Organ of hearing' },
+    { word: 'HEAD', def: 'Upper part of the body' },
+    { word: 'ARM', def: 'Upper limb' },
+    { word: 'LEG', def: 'Lower limb' },
+    { word: 'FINGER', def: 'Each part of the hand' },
+    { word: 'HAIR', def: 'Grows on the head' },
+    { word: 'TOOTH', def: 'Used for biting' },
+    { word: 'TONGUE', def: 'Organ of taste' },
+    { word: 'LIP', def: 'Edge of the mouth' },
+    { word: 'HEART', def: 'Organ that pumps blood' },
+    { word: 'LUNG', def: 'Organ for breathing' },
+    { word: 'BONE', def: 'Hard part of the body' },
+    { word: 'BLOOD', def: 'Vital red liquid' },
+    { word: 'SKIN', def: 'Covers the body' },
+    { word: 'HOUSE', def: 'Place where you live' },
+    { word: 'TABLE', def: 'Furniture with legs and top' },
+    { word: 'CHAIR', def: 'Furniture for sitting' },
+    { word: 'BED', def: 'Furniture for sleeping' },
+    { word: 'DOOR', def: 'Opening to enter' },
+    { word: 'WINDOW', def: 'Opening with glass' },
+    { word: 'KITCHEN', def: 'Place for cooking' },
+    { word: 'BATH', def: 'Place to wash yourself' },
+    { word: 'ROOM', def: 'Main area of the house' },
+    { word: 'GARDEN', def: 'Green space of the house' },
+    { word: 'ROOF', def: 'Top of the house' },
+    { word: 'WALL', def: 'Vertical surface' },
+    { word: 'FLOOR', def: 'Surface we walk on' },
+    { word: 'STAIR', def: 'Used to go up and down' },
+    { word: 'KEY', def: 'Opens the lock' },
+    { word: 'CLOCK', def: 'Measures time' },
+    { word: 'MIRROR', def: 'Reflects your image' },
+    { word: 'SPOON', def: 'Utensil for soup' },
+    { word: 'FORK', def: 'Utensil with tines' },
+    { word: 'KNIFE', def: 'Utensil for cutting' },
+    { word: 'PLATE', def: 'Flat dish for food' },
+    { word: 'GLASS', def: 'Container for drinking' },
+    { word: 'CUP', def: 'Container with handle' },
+    { word: 'BOTTLE', def: 'Elongated container' },
+    { word: 'LAMP', def: 'Gives light in the room' },
+    { word: 'PILLOW', def: 'Goes under the head' },
+    { word: 'SHIRT', def: 'Upper garment with buttons' },
+    { word: 'PANTS', def: 'Garment for legs' },
+    { word: 'DRESS', def: 'One-piece women garment' },
+    { word: 'SHOE', def: 'Footwear' },
+    { word: 'HAT', def: 'Covers the head' },
+    { word: 'GLOVE', def: 'Covers the hand' },
+    { word: 'SOCK', def: 'Covers foot and leg' },
+    { word: 'SCARF', def: 'Warms the neck' },
+    { word: 'COAT', def: 'Garment for cold' },
+    { word: 'JACKET', def: 'Outer garment' },
+    { word: 'SKIRT', def: 'Women garment without legs' },
+    { word: 'BELT', def: 'Holds up the pants' },
+    { word: 'RED', def: 'Color of blood' },
+    { word: 'BLUE', def: 'Color of the sky' },
+    { word: 'GREEN', def: 'Color of plants' },
+    { word: 'BLACK', def: 'Absence of color' },
+    { word: 'WHITE', def: 'Color of snow' },
+    { word: 'YELLOW', def: 'Color of the sun' },
+    { word: 'PINK', def: 'Color of a flamingo' },
+    { word: 'VIOLET', def: 'Color between blue and red' },
+    { word: 'GRAY', def: 'Color of ash' },
+    { word: 'BROWN', def: 'Color of chocolate' },
+    { word: 'ORANGE', def: 'Color of a carrot' },
+    { word: 'ONE', def: 'First number' },
+    { word: 'TWO', def: 'Number after one' },
+    { word: 'THREE', def: 'Number after two' },
+    { word: 'FOUR', def: 'Number after three' },
+    { word: 'FIVE', def: 'Fingers on one hand' },
+    { word: 'SIX', def: 'Number after five' },
+    { word: 'SEVEN', def: 'Days in a week' },
+    { word: 'EIGHT', def: 'Number after seven' },
+    { word: 'NINE', def: 'Number after eight' },
+    { word: 'TEN', def: 'Number of a decade' },
+    { word: 'DAY', def: '24-hour period' },
+    { word: 'NIGHT', def: 'When there is no sun' },
+    { word: 'AFTERNOON', def: 'After noon time' },
+    { word: 'MORNING', def: 'Beginning of the day' },
+    { word: 'WEEK', def: 'Seven days' },
+    { word: 'MONTH', def: 'About thirty days' },
+    { word: 'YEAR', def: 'Three hundred sixty-five days' },
+    { word: 'HOUR', def: 'Sixty minutes' },
+    { word: 'MINUTE', def: 'Sixty seconds' },
+    { word: 'MONDAY', def: 'First day of the week' },
+    { word: 'FRIDAY', def: 'Last work day' },
+    { word: 'SPRING', def: 'Season of flowers' },
+    { word: 'SUMMER', def: 'Hottest season' },
+    { word: 'FALL', def: 'Leaves fall down' },
+    { word: 'WINTER', def: 'Coldest season' },
+    { word: 'MAN', def: 'Adult male human' },
+    { word: 'WOMAN', def: 'Adult female human' },
+    { word: 'CHILD', def: 'Young person' },
+    { word: 'FATHER', def: 'Male parent' },
+    { word: 'MOTHER', def: 'Female parent' },
+    { word: 'SON', def: 'Male descendant' },
+    { word: 'DAUGHTER', def: 'Female descendant' },
+    { word: 'BROTHER', def: 'Son of same parents' },
+    { word: 'GRANDPA', def: 'Parent of parent' },
+    { word: 'FRIEND', def: 'Trusted person' },
+    { word: 'KING', def: 'Ruler of a kingdom' },
+    { word: 'QUEEN', def: 'Wife of the king' },
+    { word: 'BABY', def: 'Very young child' },
+    { word: 'DOCTOR', def: 'Cures diseases' },
+    { word: 'TEACHER', def: 'Person who teaches' },
+    { word: 'STUDENT', def: 'Person who learns' },
+    { word: 'LAWYER', def: 'Defends in court' },
+    { word: 'PAINTER', def: 'Creates paintings' },
+    { word: 'SINGER', def: 'Makes music with voice' },
+    { word: 'ACTOR', def: 'Acts in movies' },
+    { word: 'PILOT', def: 'Drives a plane' },
+    { word: 'DENTIST', def: 'Cures teeth' },
+    { word: 'FIREFIGHTER', def: 'Puts out fires' },
+    { word: 'POLICE', def: 'Keeps order' },
+    { word: 'DRIVER', def: 'Drives a vehicle' },
+    { word: 'LOVE', def: 'Feeling of affection' },
+    { word: 'PEACE', def: 'Absence of war' },
+    { word: 'LIFE', def: 'Existence of beings' },
+    { word: 'DEATH', def: 'End of life' },
+    { word: 'JOY', def: 'Feeling of happiness' },
+    { word: 'SAD', def: 'Feeling of sorrow' },
+    { word: 'FEAR', def: 'Feeling of dread' },
+    { word: 'ANGER', def: 'Feeling of rage' },
+    { word: 'CALM', def: 'State of tranquility' },
+    { word: 'DREAM', def: 'Night rest' },
+    { word: 'EAT', def: 'To consume food' },
+    { word: 'DRINK', def: 'To take liquids' },
+    { word: 'SING', def: 'To make music with voice' },
+    { word: 'DANCE', def: 'To move to music' },
+    { word: 'RUN', def: 'To move fast with legs' },
+    { word: 'WALK', def: 'To go on foot' },
+    { word: 'SLEEP', def: 'To rest at night' },
+    { word: 'READ', def: 'To interpret written letters' },
+    { word: 'WRITE', def: 'To draw letters' },
+    { word: 'SPEAK', def: 'To communicate with words' },
+    { word: 'THINK', def: 'To use the mind' },
+    { word: 'PLAY', def: 'To have fun with games' },
+    { word: 'WORK', def: 'To perform a task' },
+    { word: 'STUDY', def: 'To learn at school' },
+    { word: 'CITY', def: 'Large urban area' },
+    { word: 'TOWN', def: 'Small settlement' },
+    { word: 'PARK', def: 'Green place for recreation' },
+    { word: 'STREET', def: 'Way between buildings' },
+    { word: 'SCHOOL', def: 'Place to study' },
+    { word: 'CLASS', def: 'Lesson at school' },
+    { word: 'CHURCH', def: 'Christian temple' },
+    { word: 'HOSPITAL', def: 'Treats sick people' },
+    { word: 'SHOP', def: 'Place to buy things' },
+    { word: 'MOVIE', def: 'Place to watch films' },
+    { word: 'THEATER', def: 'Place to watch plays' },
+    { word: 'MUSEUM', def: 'Displays artworks' },
+    { word: 'CAR', def: 'Four-wheeled vehicle' },
+    { word: 'PLANE', def: 'Vehicle that flies' },
+    { word: 'BOAT', def: 'Vehicle that sails' },
+    { word: 'TRAIN', def: 'Vehicle on rails' },
+    { word: 'BIKE', def: 'Two-wheeled pedal vehicle' },
+    { word: 'BUS', def: 'Large public transport' },
+    { word: 'TAXI', def: 'Rental car' },
+    { word: 'MUSIC', def: 'Art of sounds' },
+    { word: 'ART', def: 'Creative expression' },
+    { word: 'BOOK', def: 'Set of printed pages' },
+    { word: 'LETTER', def: 'Written message on paper' },
+    { word: 'PHOTO', def: 'Captured image' },
+    { word: 'RADIO', def: 'Device that emits sounds' },
+    { word: 'PHONE', def: 'Mobile device' },
+    { word: 'NET', def: 'Connection of computers' },
+    { word: 'WEB', def: 'Worldwide information network' },
+    { word: 'SOCCER', def: 'Ball-kicking sport' },
+    { word: 'TENNIS', def: 'Racket sport' },
+    { word: 'GOLF', def: 'Stick and ball sport' },
+    { word: 'BOXING', def: 'Punching sport' },
+    { word: 'RUGBY', def: 'Oval ball sport' },
+    { word: 'SWIM', def: 'To move in water' },
+    { word: 'SKI', def: 'Snow sport' }
+  ]
+};
+
+// ====== ESTILOS ======
+const style = document.createElement('style');
+style.innerText = `
+  h1 { margin: 10px 0; }
+  .instructions { font-size: 14px; margin: 10px 0; text-align: center; max-width: 600px; }
+  .game-container { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
+  table.board { border-collapse: collapse; background: #000; border: 3px solid #000; }
+  table.board td { width: 36px; height: 36px; text-align: center; vertical-align: middle; position: relative; font-size: 18px; font-weight: bold; }
+  table.board td.black { background: #000; }
+  table.board td.white { background: #fff; color: #000; cursor: pointer; }
+  table.board td.white.sel { background: #ffeb3b !important; }
+  table.board td.white.hi { background: #fff59d; }
+  table.board td.white.err { color: #d32f2f !important; background: #ffcdd2 !important; }
+  .cell-num { position: absolute; top: 1px; left: 2px; font-size: 10px; font-weight: normal; color: #333; }
+  .cell-letter { font-size: 20px; text-transform: uppercase; }
+  .clues { background: #2a2a4a; padding: 15px; border-radius: 8px; min-width: 250px; max-width: 350px; }
+  .clues h3 { margin: 5px 0; color: #ffeb3b; }
+  .clue-item { font-size: 14px; margin: 4px 0; cursor: pointer; padding: 3px 5px; border-radius: 3px; }
+  .clue-item:hover { background: #4a4a6a; }
+  .clue-item.active { background: #ff9800; color: #000; }
+  .clue-item.done { color: #4caf50; text-decoration: line-through; }
+  button.ctrl { padding: 8px 14px; background: #4a4a6a; color: #fff; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; margin: 3px; }
+  button.ctrl:hover { background: #5a5a8a; }
+  .win { color: #4caf50; font-size: 20px; font-weight: bold; }
+  .info { margin: 5px 0; font-size: 16px; }
+  .lang-switch { display: flex; gap: 5px; margin: 10px 0; }
+  .lang-switch button { padding: 6px 12px; background: #4a4a6a; color: #fff; border: 2px solid transparent; border-radius: 5px; cursor: pointer; font-weight: bold; }
+  .lang-switch button.active { background: #ff9800; color: #000; border-color: #fff; }
+  .modal-bg { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); z-index: 100; align-items: center; justify-content: center; }
+  .modal-bg.show { display: flex; }
+  .modal { background: #2a2a4a; padding: 25px; border-radius: 10px; max-width: 400px; max-height: 80vh; overflow-y: auto; color: #fff; text-align: left; }
+  .modal h2 { margin-top: 0; text-align: center; }
+  .modal table.stats { width: 100%; background: transparent; border: none; margin: 10px 0; }
+  .modal table.stats td { background: transparent; color: #fff; border: 1px solid #444; font-size: 14px; padding: 5px; }
+  .confetti { position: fixed; width: 10px; height: 10px; top: -20px; z-index: 200; pointer-events: none; animation: fall linear forwards; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+`;
+document.head.appendChild(style);
+
+// ====== CREAR ESTRUCTURA ======
+function el(tag, props) {
+  const e = document.createElement(tag);
+  if (props) Object.assign(e, props);
+  return e;
+}
+
+document.body.appendChild(el('h1', { id: 'title', innerText: t('title') }));
+
+const langSwitch = el('div', { className: 'lang-switch' });
+const btnES = el('button', { innerText: '🇪🇸 ES', id: 'btnES' });
+const btnEN = el('button', { innerText: '🇬🇧 EN', id: 'btnEN' });
+btnES.onclick = function() { setLang('es'); };
+btnEN.onclick = function() { setLang('en'); };
+langSwitch.appendChild(btnES);
+langSwitch.appendChild(btnEN);
+document.body.appendChild(langSwitch);
+
+document.body.appendChild(el('div', { className: 'info', id: 'infoBar' }));
+document.body.appendChild(el('div', { id: 'ctrls' }));
+document.body.appendChild(el('div', { className: 'instructions', id: 'instructions' }));
+
+const gameContainer = el('div', { className: 'game-container' });
+gameContainer.appendChild(el('table', { id: 'board', className: 'board' }));
+const cluesDiv = el('div', { className: 'clues', id: 'clues' });
+gameContainer.appendChild(cluesDiv);
+document.body.appendChild(gameContainer);
+
+document.body.appendChild(el('div', { id: 'msg' }));
+
+const modalBg = el('div', { className: 'modal-bg', id: 'statsModal' });
+modalBg.appendChild(el('div', { className: 'modal', id: 'modalContent' }));
+document.body.appendChild(modalBg);
+
+// ====== GENERADOR DE CRUCIGRAMA ======
+function makeRng(seed) {
+  let s = seed | 0;
+  return function() { s = (s * 1103515245 + 12345) & 0x7fffffff; return s / 0x7fffffff; };
+}
+function shuffle(arr, rand) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function generateCrossword(level, lang) {
+  const rand = makeRng(level * 7919 + 42);
+  const dictionary = WORDS[lang];
+  
+  let gridSize, maxWords;
+  if (level <= 25) { gridSize = 9; maxWords = 5; }
+  else if (level <= 50) { gridSize = 11; maxWords = 7; }
+  else if (level <= 75) { gridSize = 13; maxWords = 9; }
+  else { gridSize = 15; maxWords = 11; }
+  
+  const grid = Array.from({length: gridSize}, () => Array(gridSize).fill(null));
+  const placedWords = [];
+  
+  const availableWords = shuffle(dictionary.slice(), rand);
+  
+  const firstWord = availableWords.find(w => w.word.length <= gridSize - 2 && w.word.length >= 3);
+  if (!firstWord) return null;
+  
+  const startRow = Math.floor(gridSize / 2);
+  const startCol = Math.floor((gridSize - firstWord.word.length) / 2);
+  
+  for (let i = 0; i < firstWord.word.length; i++) {
+    grid[startRow][startCol + i] = firstWord.word[i];
+  }
+  placedWords.push({
+    word: firstWord.word,
+    def: firstWord.def,
+    dir: 'H',
+    row: startRow,
+    col: startCol,
+    length: firstWord.word.length
+  });
+  
+  const usedWords = new Set([firstWord.word]);
+  
+  for (let attempt = 0; attempt < 200 && placedWords.length < maxWords; attempt++) {
+    const candidate = availableWords[Math.floor(rand() * availableWords.length)];
+    if (usedWords.has(candidate.word)) continue;
+    
+    let placed = false;
+    
+    for (let r = 0; r < gridSize && !placed; r++) {
+      for (let c = 0; c < gridSize && !placed; c++) {
+        if (grid[r][c] === null) continue;
+        
+        const letter = grid[r][c];
+        const positions = [];
+        for (let i = 0; i < candidate.word.length; i++) {
+          if (candidate.word[i] === letter) positions.push(i);
+        }
+        
+        for (const pos of positions) {
+          if (canPlace(grid, candidate.word, r, c - pos, 'H', gridSize, placedWords)) {
+            for (let i = 0; i < candidate.word.length; i++) {
+              grid[r][c - pos + i] = candidate.word[i];
+            }
+            placedWords.push({
+              word: candidate.word,
+              def: candidate.def,
+              dir: 'H',
+              row: r,
+              col: c - pos,
+              length: candidate.word.length
+            });
+            usedWords.add(candidate.word);
+            placed = true;
+            break;
+          }
+          
+          if (canPlace(grid, candidate.word, r - pos, c, 'V', gridSize, placedWords)) {
+            for (let i = 0; i < candidate.word.length; i++) {
+              grid[r - pos + i][c] = candidate.word[i];
+            }
+            placedWords.push({
+              word: candidate.word,
+              def: candidate.def,
+              dir: 'V',
+              row: r - pos,
+              col: c,
+              length: candidate.word.length
+            });
+            usedWords.add(candidate.word);
+            placed = true;
+            break;
+          }
+        }
+      }
+    }
+  }
+  
+  if (placedWords.length < 3) return null;
+  
+  const numbers = Array.from({length: gridSize}, () => Array(gridSize).fill(0));
+  let num = 1;
+  const clues = { H: [], V: [] };
+  
+  for (let r = 0; r < gridSize; r++) {
+    for (let c = 0; c < gridSize; c++) {
+      if (grid[r][c] === null) continue;
+      
+      const startsH = (c === 0 || grid[r][c-1] === null) && c + 1 < gridSize && grid[r][c+1] !== null;
+      const startsV = (r === 0 || grid[r-1][c] === null) && r + 1 < gridSize && grid[r+1][c] !== null;
+      
+      if (startsH || startsV) {
+        numbers[r][c] = num;
+        
+        if (startsH) {
+          const pw = placedWords.find(p => p.dir === 'H' && p.row === r && p.col === c);
+          if (pw) clues.H.push({ num, def: pw.def, row: r, col: c, length: pw.length });
+        }
+        if (startsV) {
+          const pw = placedWords.find(p => p.dir === 'V' && p.row === r && p.col === c);
+          if (pw) clues.V.push({ num, def: pw.def, row: r, col: c, length: pw.length });
+        }
+        
+        num++;
+      }
+    }
+  }
+  
+  return { grid, numbers, clues, size: gridSize, placedWords };
+}
+
+function canPlace(grid, word, startR, startC, dir, size, placedWords) {
+  if (startR < 0 || startC < 0) return false;
+  if (dir === 'H' && startC + word.length > size) return false;
+  if (dir === 'V' && startR + word.length > size) return false;
+  
+  if (dir === 'H') {
+    if (startC > 0 && grid[startR][startC - 1] !== null) return false;
+    if (startC + word.length < size && grid[startR][startC + word.length] !== null) return false;
+  } else {
+    if (startR > 0 && grid[startR - 1][startC] !== null) return false;
+    if (startR + word.length < size && grid[startR + word.length][startC] !== null) return false;
+  }
+  
+  let intersections = 0;
+  
+  for (let i = 0; i < word.length; i++) {
+    const r = dir === 'H' ? startR : startR + i;
+    const c = dir === 'H' ? startC + i : startC;
+    const cell = grid[r][c];
+    
+    if (cell === null) {
+      if (dir === 'H') {
+        if (r > 0 && grid[r-1][c] !== null) return false;
+        if (r < size - 1 && grid[r+1][c] !== null) return false;
+      } else {
+        if (c > 0 && grid[r][c-1] !== null) return false;
+        if (c < size - 1 && grid[r][c+1] !== null) return false;
+      }
+    } else {
+      if (cell !== word[i]) return false;
+      intersections++;
+    }
+  }
+  
+  return intersections > 0;
+}
+
+// ====== ESTADO ======
+let level = 1, puzzle = null, current = null, selected = null, selectedDir = 'H';
+let won = false, hints = 3, history = [], timerId = null, startTime = 0, elapsed = 0;
+
+function saveGame() {
+  try {
+    localStorage.setItem('crossword_save', JSON.stringify({
+      level, lang: currentLang, puzzle, current, hints, elapsed, won, selectedDir
+    }));
+  } catch(e){}
+}
+function loadGame() {
+  try {
+    const raw = localStorage.getItem('crossword_save');
+    if (!raw) return false;
+    const data = JSON.parse(raw);
+    if (!data.puzzle || data.lang !== currentLang) return false;
+    level = data.level; puzzle = data.puzzle; current = data.current;
+    hints = data.hints; elapsed = data.elapsed || 0; won = data.won || false;
+    selectedDir = data.selectedDir || 'H';
+    return true;
+  } catch (e) { return false; }
+}
+function clearSave() { localStorage.removeItem('crossword_save'); }
+
+function getStats() {
+  try { return JSON.parse(localStorage.getItem('crossword_stats')) || { completed: [], bestTimes: {} }; }
+  catch (e) { return { completed: [], bestTimes: {} }; }
+}
+function saveStats(stats) { localStorage.setItem('crossword_stats', JSON.stringify(stats)); }
+
+// ====== UI ======
+function updateInfoBar() {
+  const info = document.getElementById('infoBar');
+  info.innerHTML = t('level') + ': <span id="lvl">1</span>/' + t('of') + ' 100 | ' +
+                   t('difficulty') + ': <span id="diff">' + getDiffName() + '</span> | ' +
+                   t('time') + ': <span id="time">00:00</span> | ' +
+                   t('hints') + ': <span id="hints">3</span>';
+  document.getElementById('lvl').innerText = level;
+  document.getElementById('diff').innerText = getDiffName();
+  document.getElementById('hints').innerText = hints;
+  tickTimer();
+}
+function getDiffName() {
+  return level <= 25 ? t('easy') : level <= 50 ? t('medium') : level <= 75 ? t('hard') : t('expert');
+}
+function updateButtons() {
+  const ctrls = document.getElementById('ctrls');
+  ctrls.innerHTML = '';
+  [['prev','prev()'],['reset','resetLevel()'],['next','next()'],['undo','undo()'],
+   ['hint','hint()'],['stats','showStats()']].forEach(([key, action]) => {
+    const btn = el('button', { className: 'ctrl', innerText: t(key) });
+    btn.setAttribute('onclick', action);
+    ctrls.appendChild(btn);
+  });
+}
+function updateLangButtons() {
+  document.getElementById('btnES').classList.toggle('active', currentLang === 'es');
+  document.getElementById('btnEN').classList.toggle('active', currentLang === 'en');
+}
+function updateInstructions() {
+  const count = WORDS[currentLang].length;
+  document.getElementById('instructions').innerText = t('instructions', { count: count });
+}
+function updateMsg() {
+  const msgEl = document.getElementById('msg');
+  if (won) {
+    const totalTime = getCurrentElapsed();
+    const m = String(Math.floor(totalTime/60)).padStart(2,'0');
+    const ss = String(totalTime%60).padStart(2,'0');
+    const timeStr = m + ':' + ss;
+    msgEl.innerText = level === 100 ? t('allComplete', { time: timeStr }) : t('levelComplete', { level, time: timeStr });
+    msgEl.className = 'win';
+  } else {
+    msgEl.innerText = '';
+    msgEl.className = '';
+  }
+}
+
+function isWordComplete(wordInfo) {
+  for (let i = 0; i < wordInfo.length; i++) {
+    const r = wordInfo.dir === 'H' ? wordInfo.row : wordInfo.row + i;
+    const c = wordInfo.dir === 'H' ? wordInfo.col + i : wordInfo.col;
+    if (!current[r][c]) return false;
+  }
+  return true;
+}
+
+function updateClues() {
+  const cluesDiv = document.getElementById('clues');
+  cluesDiv.innerHTML = '';
+  
+  const hTitle = el('h3', { innerText: t('horizontal') });
+  cluesDiv.appendChild(hTitle);
+  
+  for (const clue of puzzle.clues.H) {
+    const item = el('div', { className: 'clue-item', innerText: clue.num + '. ' + clue.def + ' (' + clue.length + ')' });
+    if (isWordComplete(clue)) item.classList.add('done');
+    if (selected && isInWord(selected[0], selected[1], clue)) item.classList.add('active');
+    const cl = clue;
+    item.onclick = function() {
+      selected = [cl.row, cl.col];
+      selectedDir = 'H';
+      draw(); updateClues();
+    };
+    cluesDiv.appendChild(item);
+  }
+  
+  const vTitle = el('h3', { innerText: t('vertical') });
+  cluesDiv.appendChild(vTitle);
+  
+  for (const clue of puzzle.clues.V) {
+    const item = el('div', { className: 'clue-item', innerText: clue.num + '. ' + clue.def + ' (' + clue.length + ')' });
+    if (isWordComplete(clue)) item.classList.add('done');
+    if (selected && isInWord(selected[0], selected[1], clue)) item.classList.add('active');
+    const cl = clue;
+    item.onclick = function() {
+      selected = [cl.row, cl.col];
+      selectedDir = 'V';
+      draw(); updateClues();
+    };
+    cluesDiv.appendChild(item);
+  }
+}
+
+function isInWord(r, c, wordInfo) {
+  if (wordInfo.dir === 'H') {
+    return r === wordInfo.row && c >= wordInfo.col && c < wordInfo.col + wordInfo.length;
+  } else {
+    return c === wordInfo.col && r >= wordInfo.row && r < wordInfo.row + wordInfo.length;
+  }
+}
+
+function renderStatsModal() {
+  const modal = document.getElementById('modalContent');
+  const stats = getStats();
+  let html = '<h2>' + t('statsTitle') + '</h2>';
+  html += '<p><strong>' + t('completed') + ':</strong> ' + stats.completed.length + '/100</p>';
+  const completed = stats.completed.slice().sort((a,b) => a-b);
+  if (completed.length > 0) html += '<p><strong>' + t('progress') + ':</strong> ' + completed.join(', ') + '</p>';
+  const times = Object.entries(stats.bestTimes).sort((a,b) => a[0]-b[0]);
+  if (times.length > 0) {
+    html += '<h3>' + t('bestTimes') + '</h3><table class="stats"><tr><th>' + t('colLevel') + '</th><th>' + t('colTime') + '</th></tr>';
+    for (const [lvl, tm] of times) {
+      html += '<tr><td>' + lvl + '</td><td>' + String(Math.floor(tm/60)).padStart(2,'0') + ':' + String(tm%60).padStart(2,'0') + '</td></tr>';
+    }
+    html += '</table>';
+  } else html += '<p>' + t('noTimes') + '</p>';
+  html += '<div style="text-align:center; margin-top:15px;"><button class="ctrl" onclick="closeStats()">' + t('close') + '</button> <button class="ctrl" onclick="clearStats()" style="background:#d32f2f">' + t('clearAll') + '</button></div>';
+  modal.innerHTML = html;
+}
+
+// ====== JUEGO ======
+function loadLevel(lvl) {
+  lvl = Math.max(1, Math.min(100, lvl));
+  level = lvl; won = false; hints = 3; history = [];
+  
+  let attempts = 0;
+  do {
+    puzzle = generateCrossword(lvl, currentLang);
+    attempts++;
+  } while (!puzzle && attempts < 20);
+  
+  if (!puzzle) {
+    alert('Error generando nivel');
+    return;
+  }
+  
+  current = puzzle.grid.map(row => row.map(cell => cell === null ? null : ''));
+  selected = null;
+  selectedDir = 'H';
+  
+  updateInfoBar();
+  if (timerId) clearInterval(timerId);
+  startTime = Date.now(); elapsed = 0;
+  timerId = setInterval(tickTimer, 1000);
+  tickTimer();
+  draw(); updateClues(); saveGame();
+  document.getElementById('msg').innerText = '';
+  document.getElementById('msg').className = '';
+}
+
+function tickTimer() {
+  const total = elapsed + Math.floor((Date.now() - startTime) / 1000);
+  const timeEl = document.getElementById('time');
+  if (timeEl) timeEl.innerText = String(Math.floor(total/60)).padStart(2,'0') + ':' + String(total%60).padStart(2,'0');
+}
+function getCurrentElapsed() { return elapsed + Math.floor((Date.now() - startTime) / 1000); }
+
+function restoreGame() {
+  selected = null; history = [];
+  updateInfoBar();
+  if (timerId) clearInterval(timerId);
+  startTime = Date.now();
+  if (!won) timerId = setInterval(tickTimer, 1000);
+  tickTimer(); draw(); updateClues(); updateMsg();
+}
+
+function pushHistory() {
+  history.push({ current: current.map(r => r.slice()), hints });
+  if (history.length > 50) history.shift();
+}
+function undo() {
+  if (won || history.length === 0) return;
+  const prev = history.pop();
+  current = prev.current; hints = prev.hints;
+  document.getElementById('hints').innerText = hints;
+  draw(); updateClues(); saveGame();
+}
+
+function draw() {
+  const board = document.getElementById('board');
+  board.innerHTML = '';
+  
+  for (let r = 0; r < puzzle.size; r++) {
+    const tr = el('tr');
+    for (let c = 0; c < puzzle.size; c++) {
+      const td = el('td');
+      
+      if (puzzle.grid[r][c] === null) {
+        td.classList.add('black');
+      } else {
+        td.classList.add('white');
+        
+        if (puzzle.numbers[r][c] > 0) {
+          const numSpan = el('span', { className: 'cell-num', innerText: puzzle.numbers[r][c] });
+          td.appendChild(numSpan);
+        }
+        
+        const letterSpan = el('span', { className: 'cell-letter', innerText: current[r][c] || '' });
+        td.appendChild(letterSpan);
+        
+        if (selected) {
+          const [sr, sc] = selected;
+          if (r === sr && c === sc) {
+            td.classList.add('sel');
+          } else {
+            const activeClue = getActiveClue(sr, sc);
+            if (activeClue && isInWord(r, c, activeClue)) {
+              td.classList.add('hi');
+            }
+          }
+        }
+        
+        if (current[r][c] && current[r][c] !== puzzle.grid[r][c]) {
+          td.classList.add('err');
+        }
+        
+        const rr = r, cc = c;
+        td.onclick = function() { selectCell(rr, cc); };
+      }
+      
+      tr.appendChild(td);
+    }
+    board.appendChild(tr);
+  }
+}
+
+function getActiveClue(r, c) {
+  const allClues = [...puzzle.clues.H, ...puzzle.clues.V];
+  for (const clue of allClues) {
+    if (isInWord(r, c, clue)) return clue;
+  }
+  return null;
+}
+
+function selectCell(r, c) {
+  if (won) return;
+  if (puzzle.grid[r][c] === null) return;
+  
+  if (selected && selected[0] === r && selected[1] === c) {
+    selectedDir = selectedDir === 'H' ? 'V' : 'H';
+    const clue = getActiveClue(r, c);
+    if (clue && clue.dir !== selectedDir) {
+      const otherClue = [...puzzle.clues.H, ...puzzle.clues.V].find(cl => cl.dir === selectedDir && isInWord(r, c, cl));
+      if (otherClue) selected = [otherClue.row, otherClue.col];
+    }
+  } else {
+    selected = [r, c];
+    const clue = getActiveClue(r, c);
+    if (clue) selectedDir = clue.dir;
+  }
+  
+  draw(); updateClues();
+}
+
+function putLetter(letter) {
+  if (!selected || won) return;
+  const [r, c] = selected;
+  if (puzzle.grid[r][c] === null) return;
+  
+  pushHistory();
+  current[r][c] = letter;
+  
+  if (selectedDir === 'H') {
+    if (c + 1 < puzzle.size && puzzle.grid[r][c + 1] !== null) {
+      selected = [r, c + 1];
+    }
+  } else {
+    if (r + 1 < puzzle.size && puzzle.grid[r + 1][c] !== null) {
+      selected = [r + 1, c];
+    }
+  }
+  
+  draw(); updateClues(); checkWin(); saveGame();
+}
+
+function eraseLetter() {
+  if (!selected || won) return;
+  const [r, c] = selected;
+  if (puzzle.grid[r][c] === null) return;
+  if (!current[r][c]) return;
+  
+  pushHistory();
+  current[r][c] = '';
+  draw(); updateClues(); saveGame();
+}
+
+function checkWin() {
+  for (let r = 0; r < puzzle.size; r++) {
+    for (let c = 0; c < puzzle.size; c++) {
+      if (puzzle.grid[r][c] !== null && current[r][c] !== puzzle.grid[r][c]) return;
+    }
+  }
+  
+  won = true; clearInterval(timerId);
+  const totalTime = getCurrentElapsed();
+  const stats = getStats();
+  if (!stats.completed.includes(level)) stats.completed.push(level);
+  if (!stats.bestTimes[level] || totalTime < stats.bestTimes[level]) stats.bestTimes[level] = totalTime;
+  saveStats(stats); clearSave();
+  updateMsg(); launchConfetti();
+}
+
+function hint() {
+  if (won) return;
+  if (hints <= 0) {
+    document.getElementById('msg').innerText = t('noHints');
+    setTimeout(() => { if (!won) document.getElementById('msg').innerText = ''; }, 2000);
+    return;
+  }
+  
+  let target = null;
+  if (selected) {
+    const [r, c] = selected;
+    if (puzzle.grid[r][c] !== null && current[r][c] !== puzzle.grid[r][c]) {
+      target = [r, c];
+    }
+  }
+  if (!target) {
+    for (let r = 0; r < puzzle.size && !target; r++) {
+      for (let c = 0; c < puzzle.size && !target; c++) {
+        if (puzzle.grid[r][c] !== null && current[r][c] !== puzzle.grid[r][c]) {
+          target = [r, c];
+        }
+      }
+    }
+  }
+  if (!target) return;
+  
+  pushHistory();
+  current[target[0]][target[1]] = puzzle.grid[target[0]][target[1]];
+  hints--;
+  document.getElementById('hints').innerText = hints;
+  selected = target;
+  draw(); updateClues(); checkWin(); saveGame();
+}
+
+function prev() { if (level > 1) { clearSave(); loadLevel(level - 1); } }
+function next() { if (level < 100) { clearSave(); loadLevel(level + 1); } }
+function resetLevel() { clearSave(); loadLevel(level); }
+
+function showStats() {
+  renderStatsModal();
+  document.getElementById('statsModal').classList.add('show');
+}
+function closeStats() { document.getElementById('statsModal').classList.remove('show'); }
+function clearStats() {
+  if (confirm(t('clearConfirm'))) {
+    localStorage.removeItem('crossword_stats'); localStorage.removeItem('crossword_save');
+    closeStats(); loadLevel(1);
+  }
+}
+
+function launchConfetti() {
+  const colors = ['#f44336','#e91e63','#9c27b0','#3f51b5','#2196f3','#00bcd4','#4caf50','#ffeb3b','#ff9800','#ff5722'];
+  for (let i = 0; i < 80; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+    c.style.animationDuration = (2 + Math.random() * 2) + 's';
+    c.style.animationDelay = Math.random() * 0.5 + 's';
+    c.style.width = (6 + Math.random() * 8) + 'px';
+    c.style.height = (6 + Math.random() * 8) + 'px';
+    c.style.borderRadius = Math.random() < 0.5 ? '50%' : '0';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 5000);
+  }
+}
+
+// ====== TECLADO ======
+document.addEventListener('keydown', function(e) {
+  if (!selected || won) return;
+  const [r, c] = selected;
+  
+  if (e.key.length === 1 && /[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ]/.test(e.key)) {
+    e.preventDefault();
+    putLetter(e.key.toUpperCase());
+  } else if (e.key === 'Backspace' || e.key === 'Delete') {
+    e.preventDefault();
+    eraseLetter();
+  } else if (e.key === 'ArrowUp') {
+    e.preventDefault();
+    let nr = r - 1;
+    while (nr >= 0 && puzzle.grid[nr][c] === null) nr--;
+    if (nr >= 0) { selected = [nr, c]; selectedDir = 'V'; draw(); updateClues(); }
+  } else if (e.key === 'ArrowDown') {
+    e.preventDefault();
+    let nr = r + 1;
+    while (nr < puzzle.size && puzzle.grid[nr][c] === null) nr++;
+    if (nr < puzzle.size) { selected = [nr, c]; selectedDir = 'V'; draw(); updateClues(); }
+  } else if (e.key === 'ArrowLeft') {
+    e.preventDefault();
+    let nc = c - 1;
+    while (nc >= 0 && puzzle.grid[r][nc] === null) nc--;
+    if (nc >= 0) { selected = [r, nc]; selectedDir = 'H'; draw(); updateClues(); }
+  } else if (e.key === 'ArrowRight') {
+    e.preventDefault();
+    let nc = c + 1;
+    while (nc < puzzle.size && puzzle.grid[r][nc] === null) nc++;
+    if (nc < puzzle.size) { selected = [r, nc]; selectedDir = 'H'; draw(); updateClues(); }
+  } else if (e.key === ' ' || e.key === 'Tab') {
+    e.preventDefault();
+    selectedDir = selectedDir === 'H' ? 'V' : 'H';
+    draw(); updateClues();
+  }
+});
+
+// INICIO
+updateLangButtons();
+updateButtons();
+updateInstructions();
+if (loadGame()) restoreGame(); else loadLevel(1);
+</script>
+</body>
+</html>
+</body>
+</html>
